@@ -3,7 +3,7 @@
 // MIT + Commons Clause. See vendor/reactbits-LICENSE.md.
 const art = {
   front: new URL('../assets/lanyard/card-front.svg', import.meta.url).href,
-  back: new URL('../assets/lanyard/card-back.webp', import.meta.url).href,
+  back: new URL('../assets/lanyard/card-back.svg', import.meta.url).href,
   strap: new URL('../assets/lanyard/lanyard-band.svg', import.meta.url).href,
   portrait: new URL('../assets/junior-lanyard-cutout.webp', import.meta.url).href,
 }
