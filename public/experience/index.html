@@ -179,9 +179,14 @@ body[data-detail="open"]:not([data-loading]) #project :is(button, #slide-zone) {
 #intro-lanyard[data-lanyard-ready="false"] .lanyard-canvas { visibility: hidden; }
 .lanyard-strap {
   position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-  width: clamp(.6rem, 2.5%, .95rem); height: calc(54% - var(--badge-width) * .7);
-  min-height: 19px; border-inline: 1px solid var(--frame);
-  background: repeating-linear-gradient(165deg, var(--accent) 0 1px, var(--frame) 2px 4px);
+  width: clamp(.65rem, 4.5%, 1.1rem); height: calc(54% - var(--badge-width) * .7);
+  min-height: 19px; overflow: hidden; border-inline: 1px solid #484b50;
+  background: repeating-linear-gradient(160deg, #303238 0 1px, #16171b 1px 3px);
+}
+.lanyard-strap::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 100vh; height: 1.1rem;
+  transform-origin: left center; transform: translateY(-50%) rotate(90deg); opacity: .72;
+  background: url('../assets/lanyard/lanyard-band.svg') 0 0 / auto 100% repeat-x;
 }
 #lanyard-badge {
   position: absolute; left: 50%; top: 54%;
@@ -194,19 +199,20 @@ body[data-detail="open"]:not([data-loading]) #project :is(button, #slide-zone) {
 #intro-lanyard[data-lanyard-ready="true"] :is(.lanyard-strap, .lanyard-card) { visibility: hidden; }
 .lanyard-card {
   position: absolute; inset: 0; overflow: hidden;
-  border: 1px solid var(--accent); border-radius: inherit;
-  background: var(--material); box-shadow: 0 0 1.6rem color-mix(in srgb, var(--accent) 20%, transparent);
+  border: 1px solid #cdd2da; border-radius: inherit; background-color: #fff;
+  background-position: center; background-size: 100% 100%; box-shadow: 0 2px 7px #0006;
 }
-.lanyard-front { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .3rem; padding: .42rem; }
-.lanyard-front img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: .23rem; }
-.lanyard-front span { padding-block: .13rem; font-size: clamp(.58rem, 1.45vw, .81rem); font-weight: 900; }
-.lanyard-back {
-  display: none; align-content: center; gap: .5rem;
-  padding: .45rem; font-size: clamp(.65rem, 1.65vw, 1.1rem); font-weight: 900;
-  background: repeating-linear-gradient(120deg, var(--material) 0 5px, var(--frame) 6px 7px, var(--material) 8px 12px);
+.lanyard-front { background-image: url('../assets/lanyard/card-front.svg'); }
+.lanyard-front img { display: block; position: absolute; inset: 12.8% 0 auto; width: 100%; height: auto; }
+.lanyard-back { display: none; background-image: url('../assets/lanyard/card-back.webp'); }
+#intro-lanyard[data-lanyard-ready="false"] #lanyard-badge::after {
+  content: ""; position: absolute; z-index: 1; left: 50%; bottom: calc(100% - 5%);
+  transform: translateX(-50%); width: 9%; height: 12%; border-radius: 40%;
+  border: 2px solid #abb3bf; background: linear-gradient(110deg, #525b67, #edf0f4 38%, #949eac 58%, #f3f5f6 82%, #798390);
+  box-shadow: 0 1px 2px #20232a8c;
 }
 #intro-lanyard[data-side="back"] .lanyard-front { display: none; }
-#intro-lanyard[data-side="back"] .lanyard-back { display: grid; }
+#intro-lanyard[data-side="back"] .lanyard-back { display: block; }
 #intro-title {
   grid-area: title;
   min-width: 0;
@@ -434,10 +440,9 @@ body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="
           <span class="lanyard-strap" aria-hidden="true"></span>
           <button id="lanyard-badge" type="button" aria-label="Flip portrait badge" aria-pressed="false">
             <span class="lanyard-card lanyard-front" aria-hidden="true">
-              <img src="../assets/junior-lanyard-portrait.webp" alt="" width="720" height="1009">
-              <span>Junior Hu</span>
+              <img src="../assets/junior-lanyard-cutout.webp" alt="" width="720" height="1008">
             </span>
-            <span class="lanyard-card lanyard-back" aria-hidden="true"><span>Junior Hu</span><span>Project Page</span></span>
+            <span class="lanyard-card lanyard-back" aria-hidden="true"></span>
           </button>
         </div>
         <p class="intro-copy">I’m currently learning many things, and I believe that everyday is a learning opportunity. You can access all my open-source projects here.</p>
