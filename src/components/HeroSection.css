@@ -1,0 +1,77 @@
+@font-face {
+  font-family: Doto;
+  src: url('/experience/vendor/doto-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Quote Cursive';
+  src: url('/assets/quote-fonts/longcang-400-quote.woff2') format('woff2');
+  font-display: swap;
+}
+
+.core-reference { scroll-margin-top: -24px; }
+.core-quote {
+  max-width: 100%;
+  margin: clamp(.9rem, 2vh, 1.25rem) auto 0;
+  color: #f2f9f4;
+  font-family: 'Quote Cursive', 'Noto Sans SC Variable', sans-serif;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: .025em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 .035em .11em #000, 0 0 .36em #52cfa64a;
+  -webkit-text-stroke: .016em currentColor;
+}
+.experience-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 46px;
+  margin-top: 1.5rem;
+  padding: .65rem clamp(.9rem, 2vw, 1.5rem);
+  border: 1px solid #8b6198;
+  border-radius: 6px;
+  background: #140b19;
+  color: #f1e7f4;
+  box-shadow: 0 3px 23px #c285e53b, inset 0 0 14px #c285e517;
+  font: 900 clamp(.86rem, 1.8vw, 1rem)/1.2 Doto, ui-monospace, monospace;
+  white-space: nowrap;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.experience-entry:hover {
+  border-color: #e5baf2;
+  box-shadow: 0 3px 28px #c285e571, inset 0 0 14px #c285e529;
+  transform: translateY(-2px);
+}
+.experience-entry svg { color: #d687eb; flex: none; }
+.core-reference-preface { width: 100%; }
+.core-reference-preface svg { max-width: 100%; }
+.core-reference-formula { margin-top: 20px; font-size: clamp(22px, 2.8vw, 38px); row-gap: 12px; }
+.core-reference-term { max-width: 100%; }
+.core-pixel-glyph { flex-shrink: 1; min-width: 0; }
+.core-reference-is { font-family: var(--font-body); font-size: .6em; font-weight: 400; }
+.core-reference-plus { flex-shrink: 0; font-size: .6em; }
+
+/* At the reference's full desktop height the exact offset remains 380px. */
+@media (min-width: 768px) and (max-height: 950px) {
+  .core-reference .core-reference-content { margin-top: clamp(100px, calc(100vh - 600px), 380px) !important; }
+}
+
+/* Keep the longer personal statement readable on phones. */
+@media (max-width: 767px) {
+  .core-reference .core-reference-content { margin-top: 200px !important; }
+  .core-reference .core-reference-formula { column-gap: 8px; row-gap: 8px; }
+  .core-reference #thinking-heading { font-size: clamp(13px, 4.2vw, 26px) !important; }
+  .core-reference-formula { font-size: clamp(16px, 4.6vw, 24px); margin-top: 20px; }
+  .core-reference-is { display: none !important; }
+}
+
+@media (max-width: 767px) and (max-height: 650px) {
+  .core-reference .core-reference-content { margin-top: 120px !important; }
+}

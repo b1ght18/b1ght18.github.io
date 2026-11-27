@@ -1,0 +1,45 @@
+export const portfolio = {
+  chineseName: '胡博涵',
+  heroTitle: 'Hi, I’m Junior',
+  roleEn: 'Multimodal Audio Intelligence & AI Engineering',
+  coreStatement: { human: 'Human Agency', ai: 'AI Native' },
+  coreDescription: '做那些无法被规模化的事',
+  contact: { email: 'b1ght18@163.com' },
+  socialLinks: [
+    { label: 'GitHub', url: 'https://github.com/b1ght18' },
+    { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=PrD_RtoAAAAJ&hl=en' },
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/bohanhu118' },
+  ],
+  publications: [
+    {
+      id: 'event-robust-asc',
+      title: 'Towards Event-Robust Acoustic Scene Classification.',
+      venue: 'Interspeech 2026',
+      contribution: '共同第一作者',
+      status: '已发表',
+      url: 'https://www.isca-archive.org/interspeech_2026/cai26d_interspeech.html',
+    },
+    {
+      id: 'pa-lora',
+      title: 'PA-LoRA: Prototype Anchored Low-Rank Adaptation for Domain-Incremental Audio Classification.',
+      venue: 'DCASE 2026 Challenge',
+      contribution: '第一作者',
+      status: '技术报告',
+      url: 'https://dcase.community/documents/challenge2026/technical_reports/DCASE2026_Hu_30_t7.pdf',
+    },
+    {
+      id: 'saf-bm',
+      title: 'SAF-BM: Source-Anchored Decision Boundary Migration for Domain-Incremental Audio Classification.',
+      venue: 'ICASSP 2027',
+      contribution: '第一作者',
+      status: '审稿中',
+    },
+    {
+      id: 'temporal-event-understanding',
+      title: 'From Sound Recognition to Event Understanding: Temporal Modeling and Evaluation in Continuous Audio',
+      venue: 'IEEE TASLP',
+      contribution: '第一作者',
+      status: '审稿中',
+    },
+  ],
+}

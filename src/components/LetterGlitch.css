@@ -1,0 +1,11 @@
+.letter-glitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: .84;
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 51%, #000 38%, #000b 70%, #0003 100%);
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 51%, #000 38%, #000b 70%, #0003 100%);
+}

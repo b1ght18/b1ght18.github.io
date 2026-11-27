@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081020">
+  <meta name="description" content="Selected work by Junior Hu, featuring Cuenna.">
+  <title>See My Project | Junior Hu</title>
+  <style>
+@font-face {
+  font-family: Doto;
+  src: url("./vendor/doto-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font: Doto, ui-monospace, Menlo, Consolas, monospace;
+  --bg: #081020;
+  --text: #e1f2ff;
+  --accent: #91cdff;
+  --ink: #172741;
+  --work: #edf6ff;
+  --paper-bottom: #c4d2e6;
+  --work-accent: #285992;
+  --frame: #516d97;
+  --material: #172642;
+  --contact-hue: 176deg;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --safe-x: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  font-size: clamp(16px, .555556vw + 9.33333px, 32px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100dvh; overflow: hidden; }
+body { font-family: var(--font); color: var(--text); background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+button { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+button, a { touch-action: manipulation; }
+:focus-visible { outline: 1px dashed currentColor; outline-offset: 5px; }
+[hidden] { display: none !important; }
+.container { width: min(100%, 128.5rem); margin-inline: auto; padding-inline: var(--safe-x); }
+.sr-only { position: absolute; overflow: hidden; white-space: nowrap; clip-path: inset(50%); width: 1px; height: 1px; }
+
+#gl, .fallback, .page-scroll { position: fixed; inset: 0; width: 100%; height: 100%; }
+#gl { display: block; }
+body:not([data-graphics="webgl"]) #gl { visibility: hidden; }
+body[data-graphics="webgl"] :is(.fallback, .fallback-strip) { display: none; }
+
+.page-scroll { z-index: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.page-scroll::-webkit-scrollbar { display: none; }
+.page-scroll:focus-visible { outline-offset: -4px; }
+#spacer { height: calc(var(--pages, 3.3) * 100dvh); width: 1px; }
+body:is([data-detail="open"], [data-exiting]) #scroller { overflow: hidden; }
+
+.fallback { overflow: hidden; background: #000; }
+.fallback::before, .fallback::after { content: ""; position: absolute; pointer-events: none; }
+.fallback::after {
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 2px, #06010836 3px 4px);
+  box-shadow: inset 0 0 8vmax 1.5vmax #0009;
+}
+body[data-stage="intro"] .fallback {
+  background:
+    radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--material) 35%, transparent), transparent 68%),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(color-mix(in srgb, var(--accent) 14%, transparent) 0 1px, transparent 1px 3rem),
+    var(--bg);
+}
+body[data-stage="work"] .fallback { background: linear-gradient(var(--work), var(--paper-bottom)); }
+body[data-stage="contact"] .fallback::before {
+  inset: 0;
+  background: url("../assets/cuenna/scene.webp") center / cover no-repeat;
+  filter: grayscale(1) brightness(.52) sepia(.7) hue-rotate(var(--contact-hue)) saturate(2);
+}
+body[data-detail="open"] .fallback::before { inset: 0; background: url("../assets/cuenna/scene.webp") center / cover no-repeat; filter: blur(22px) brightness(.38); }
+
+.loader {
+  position: fixed; z-index: 100; inset: 0; display: grid; align-content: center; justify-items: center;
+  background: #000; color: var(--text); transition: opacity .3s ease-in; pointer-events: none;
+  font-size: 2.25rem; font-weight: 900; line-height: 1.4; letter-spacing: -.02em; text-transform: uppercase;
+  text-shadow: 0 0 .20625rem #ffffffcf;
+}
+.loader i { width: 9.3125rem; height: .9375rem; margin-top: -.25rem; border: 1px solid; border-radius: 999px; overflow: hidden; filter: drop-shadow(0 0 .09375rem #ffffffcf); }
+.loader i::before { content: ""; display: block; width: .6875rem; height: .6875rem; margin-top: 1px; border-radius: 50%; background: currentColor; animation: loader-dot 1.4s linear infinite; }
+body:not([data-loading], [data-exiting]) .loader { opacity: 0; }
+body[data-exiting] .loader { pointer-events: auto; animation: loader-return .48s ease-out both; }
+body[data-exiting] .loader i::before { animation: loader-dot .42s linear .06s reverse both; }
+@keyframes loader-dot { from { translate: -.6875rem; } to { translate: 9.1875rem; } }
+@keyframes loader-return {
+  from { opacity: 0; }
+  48%, to { opacity: 1; }
+}
+
+.header {
+  position: fixed; z-index: 20; inset: max(1rem, env(safe-area-inset-top)) 0 auto;
+  color: var(--text); font-size: .9375rem; font-weight: 800; line-height: 1; text-transform: uppercase; pointer-events: none;
+}
+.header-row, .header-actions { display: flex; align-items: center; justify-content: space-between; }
+.header-actions { gap: clamp(.75rem, 1.5vw, 1.6rem); }
+.header :is(a,button), .header nav { pointer-events: auto; }
+.header .wordmark, .header button, .header .talk { padding-block: .65rem; white-space: nowrap; }
+.header button { text-transform: inherit; }
+.header a:hover, .header button:hover { opacity: .8; }
+.header .wordmark { font-weight: 900; }
+.header .talk, .header #menu-button { display: inline-flex; align-items: center; gap: .3rem; }
+.talk i { width: .1875rem; height: .1875rem; background: var(--accent); animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.menu-icon { width: .65rem; height: .55rem; background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px); }
+#exit-experience { border-left: 1px solid currentColor; padding-left: clamp(.65rem, 1vw, 1rem); }
+body[data-stage="work"][data-detail="closed"]:not([data-menu]) .header { color: var(--ink); }
+body[data-menu] .talk { visibility: hidden; }
+body[data-menu] .menu-icon { display: none; }
+
+#menu-backdrop {
+  position: fixed; inset: 0; z-index: 19; background: #000d;
+  opacity: 0; visibility: hidden; cursor: default; transition: opacity .35s var(--ease), visibility .35s;
+}
+body[data-menu] #menu-backdrop { opacity: 1; visibility: visible; }
+#menu {
+  position: absolute; inset: calc(100% + .35rem) var(--safe-x) auto auto; width: 13.25rem;
+  display: grid; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility .35s;
+  color: #fff; font-size: 1rem;
+}
+body[data-menu] #menu { visibility: visible; opacity: 1; }
+#menu > a { display: flex; justify-content: space-between; padding: .5rem .4rem; font-weight: 700; }
+#menu [aria-current] { background: #fff; color: #000; }
+#menu > a:hover { background: var(--work-accent); color: #fff; opacity: 1; }
+.menu-links { display: grid; gap: .5625rem; margin-top: 1.875rem; font-size: .875rem; text-transform: none; }
+.menu-links a::before, .contact-links a::before { content: "> "; opacity: .5; }
+
+#intro, #work, #project, #contact {
+  position: fixed; z-index: 5; inset: 0; visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity .45s var(--ease), visibility .45s; text-transform: uppercase;
+}
+body[data-stage="intro"][data-detail="closed"] #intro,
+body[data-stage="work"][data-detail="closed"] #work,
+body[data-stage="contact"][data-detail="closed"] #contact,
+body[data-detail="open"] #project {
+  visibility: visible;
+  opacity: 1;
+}
+body[data-loading] :is(.header, #intro, #work, #contact, #project) { opacity: 0 !important; pointer-events: none; }
+body[data-stage="intro"][data-detail="closed"]:not([data-loading]) #intro :is(a, #lanyard-badge),
+body[data-stage="work"][data-detail="closed"]:not([data-loading]) #work button,
+body[data-stage="contact"][data-detail="closed"]:not([data-loading]) #contact a,
+body[data-detail="open"]:not([data-loading]) #project :is(button, #slide-zone) { pointer-events: auto; }
+
+#intro {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: max(3.5rem, calc(env(safe-area-inset-top) + 2.75rem)) max(.8rem, env(safe-area-inset-bottom));
+  color: var(--text);
+  text-transform: none;
+}
+.intro-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "title lanyard copy";
+  align-items: center;
+  column-gap: clamp(1rem, 3.2vw, 3.4rem);
+  height: 100%;
+}
+#intro-lanyard {
+  grid-area: lanyard;
+  position: relative;
+  width: 100%;
+  height: min(100%, 71dvh);
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  --badge-width: min(62%, 13.5rem, 28dvh);
+}
+.lanyard-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lanyard-canvas, .lanyard-strap { mask-image: linear-gradient(to bottom, transparent, #000 20px); }
+#intro-lanyard[data-lanyard-ready="false"] .lanyard-canvas { visibility: hidden; }
+.lanyard-strap {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: clamp(.6rem, 2.5%, .95rem); height: calc(54% - var(--badge-width) * .7);
+  min-height: 19px; border-inline: 1px solid var(--frame);
+  background: repeating-linear-gradient(165deg, var(--accent) 0 1px, var(--frame) 2px 4px);
+}
+#lanyard-badge {
+  position: absolute; left: 50%; top: 54%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  width: var(--badge-width); aspect-ratio: 5 / 7;
+  border-radius: .5rem; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+#intro-lanyard[data-dragging="true"] #lanyard-badge { cursor: grabbing; }
+#intro-lanyard[data-lanyard-ready="true"] #lanyard-badge { transform: none; }
+#intro-lanyard[data-lanyard-ready="true"] :is(.lanyard-strap, .lanyard-card) { visibility: hidden; }
+.lanyard-card {
+  position: absolute; inset: 0; overflow: hidden;
+  border: 1px solid var(--accent); border-radius: inherit;
+  background: var(--material); box-shadow: 0 0 1.6rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.lanyard-front { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .3rem; padding: .42rem; }
+.lanyard-front img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: .23rem; }
+.lanyard-front span { padding-block: .13rem; font-size: clamp(.58rem, 1.45vw, .81rem); font-weight: 900; }
+.lanyard-back {
+  display: none; align-content: center; gap: .5rem;
+  padding: .45rem; font-size: clamp(.65rem, 1.65vw, 1.1rem); font-weight: 900;
+  background: repeating-linear-gradient(120deg, var(--material) 0 5px, var(--frame) 6px 7px, var(--material) 8px 12px);
+}
+#intro-lanyard[data-side="back"] .lanyard-front { display: none; }
+#intro-lanyard[data-side="back"] .lanyard-back { display: grid; }
+#intro-title {
+  grid-area: title;
+  min-width: 0;
+  font-size: clamp(1.65rem, 2.55vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  text-shadow: 0 0 .6rem color-mix(in srgb, var(--accent) 43%, transparent);
+}
+.intro-copy {
+  grid-area: copy;
+  max-width: 37ch;
+  min-width: 0;
+  justify-self: end;
+  font-size: clamp(.92rem, 1.35vw, 1.14rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  text-shadow: 0 1px .55rem var(--bg), 0 0 .4rem var(--bg);
+}
+.scroll-next {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: .7rem;
+  min-height: 44px;
+  color: color-mix(in srgb, var(--accent) 47%, var(--text));
+  font-size: .875rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.scroll-next:hover { color: #fff; text-shadow: 0 0 .5rem var(--accent); }
+
+#work { color: var(--ink); }
+.work-list { position: absolute; inset: 48% 0 auto; }
+.work-list h2 { font-size: 1.75rem; font-weight: 900; line-height: .9; letter-spacing: -.02em; margin-bottom: .4375rem; }
+#open-cuenna-list { display: inline-block; text-transform: uppercase; letter-spacing: -.04em; font-size: max(.75rem, 14px); font-weight: 800; padding: .4rem 0; }
+#open-cuenna-list::before { content: ""; display: inline-block; background: var(--work-accent); width: .25rem; height: .25rem; border-radius: 50%; margin-right: .5rem; vertical-align: middle; }
+#open-cuenna {
+  position: absolute; left: 62%; top: 50%; transform: translate(-50%, -50%);
+  width: min(52vw, 132.5dvh); aspect-ratio: 65 / 42; color: #fff;
+}
+#open-cuenna:hover, #open-cuenna:focus-visible { outline: 1px solid color-mix(in srgb, var(--work-accent) 66%, transparent); outline-offset: .3rem; }
+body:not([data-graphics="webgl"]) #open-cuenna {
+  border: 1px solid var(--frame);
+  border-radius: .55rem;
+  padding: .32rem;
+  background: var(--bg) url("../assets/cuenna/home.webp") center / contain no-repeat content-box border-box;
+  box-shadow: 0 14px 60px #0004;
+}
+body[data-graphics="webgl"] #open-cuenna { left: 62%; width: min(66vw, 155dvh); }
+.cover-label { display: none; position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); font-size: 1.5925rem; font-weight: 900; text-transform: uppercase; text-shadow: 0 .0625rem .375rem #000; }
+
+#project { z-index: 8; color: var(--text); }
+.fallback-strip {
+  position: absolute; z-index: -1; inset: 44% auto auto 50%; transform: translate(-50%,-50%);
+  width: min(52vw, 105dvh); overflow: hidden; padding: .28rem;
+  border: 1px solid var(--frame); border-radius: .55rem; background: var(--bg); box-shadow: 0 0 60px #0009;
+}
+.fallback-strip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: .2rem; }
+#slide-zone { position: absolute; inset: 13% 0 29%; touch-action: pan-y; cursor: grab; }
+#slide-zone:active { cursor: grabbing; }
+#close-project { position: absolute; z-index: 2; inset: max(1.5rem, env(safe-area-inset-top)) auto auto 50%; transform: translateX(-50%); padding: .5rem; white-space: nowrap; font-weight: 800; font-size: .875rem; text-transform: uppercase; }
+.project-panel {
+  position: absolute; inset: 71.5% var(--safe-x) auto; margin-inline: auto; width: min(calc(100% - 2 * var(--safe-x)), 49rem);
+  display: flex; justify-content: center; gap: 2.25rem; text-shadow: 0 0 .25rem #000, 0 0 .75rem #000, 0 .125rem .25rem #000;
+}
+.project-name { width: 13.5rem; }
+.project-name h2 { font-size: 1.4375rem; font-weight: 900; line-height: .954; letter-spacing: -.03em; }
+.project-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.panel-label, #slide-count { font-size: .875rem; font-weight: 700; letter-spacing: -.01rem; line-height: .954; }
+#slide-count { color: color-mix(in srgb, var(--text) 86%, var(--bg)); white-space: nowrap; font-size: .72rem; }
+.project-details { display: grid; grid-template-columns: minmax(0, 17.5625rem) minmax(6.625rem, auto); gap: .5625rem 2.25rem; }
+.project-details :is(h3,p) { line-height: 1.15; }
+.project-details h3 { margin-bottom: .4375rem; }
+.project-details p { font-size: .875rem; font-weight: 700; }
+.project-info [lang] { line-height: 1.55; letter-spacing: .015em; font-family: var(--font), "PingFang SC", "Noto Sans CJK SC", monospace; }
+.slide-controls, #slides { display: flex; align-items: center; gap: .45rem; }
+.slide-controls { grid-column: 1 / -1; }
+#slides button { opacity: .65; width: 3.125rem; aspect-ratio: 16 / 9; display: grid; border: 1px solid var(--frame); border-radius: 2px; overflow: hidden; background: var(--bg); }
+#slides button:hover, #slides button[aria-pressed="true"] { opacity: 1; }
+#slides button[aria-pressed="true"] { border-color: var(--accent); }
+#slides img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.step { width: 30px; min-height: 38px; font: 700 1.5rem/1 var(--font); }
+.step:hover { color: var(--accent); }
+
+#contact { color: var(--text); }
+.contact-center { position: absolute; top: 49%; left: 50%; transform: translate(-50%, -50%); width: min(36rem, calc(100% - 3rem)); text-align: center; }
+.contact-center::before { content: ""; position: absolute; z-index: -1; inset: -7rem -24%; background: radial-gradient(farthest-side, color-mix(in srgb, var(--bg) 92%, transparent), color-mix(in srgb, var(--bg) 55%, transparent) 65%, transparent); pointer-events: none; }
+.contact-card { display: block; position: relative; padding: .9375rem 1.5625rem; }
+.contact-card h2 { font-size: 2.5rem; font-weight: 900; line-height: 1.06; letter-spacing: -.02em; text-shadow: 0 0 .625rem #000; }
+.contact-card p { margin: .5rem auto 0; max-width: 14.0625rem; font-size: .875rem; line-height: 1.3; font-weight: 800; }
+.contact-card:hover .contact-mark, .contact-card:focus-visible .contact-mark { animation: blink .45s step-end infinite; }
+.contact-mark { position: absolute; inset: -1.9rem auto auto 50%; transform: translateX(-50%); font: 400 1.4rem/1 var(--font); }
+.crosshair { position: absolute; width: 22px; height: 22px; background: linear-gradient(#fff8,#fff8) center / 1px 100% no-repeat, linear-gradient(#fff8,#fff8) center / 100% 1px no-repeat; }
+.tl { top: -11px; left: -11px; } .tr { top: -11px; right: -11px; }
+.bl { bottom: -11px; left: -11px; } .br { bottom: -11px; right: -11px; }
+.contact-links { position: absolute; inset: calc(100% + clamp(1.5rem, 7dvh, 5.625rem)) 0 auto; display: flex; justify-content: center; flex-wrap: wrap; gap: .5625rem 1.4375rem; font-size: .875rem; font-weight: 900; }
+.contact-links a:hover, .contact-foot a:hover { color: var(--accent); }
+.contact-foot { position: absolute; inset: auto 0 max(1.25rem, env(safe-area-inset-bottom)); font-size: .6875rem; display: flex; justify-content: space-between; gap: 1rem; font-weight: 800; color: color-mix(in srgb, var(--text) 78%, transparent); }
+
+@media (min-width: 48rem) { :root { --safe-x: max(2.5rem, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+@media (max-width: 63.99rem), (max-aspect-ratio: 4 / 3) {
+  .intro-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "lanyard" "title" "copy";
+    align-content: center;
+    row-gap: clamp(.4rem, 1.5dvh, .8rem);
+    width: min(100%, 38rem);
+    text-align: center;
+  }
+  #intro-lanyard {
+    justify-self: center; width: min(100%, 24rem); height: clamp(9rem, 37dvh, 22rem);
+    --badge-width: min(54%, 10rem, 24dvh);
+  }
+  #intro-title { width: min(100%, 26rem); justify-self: center; font-size: clamp(1.45rem, 5.9vw, 2.4rem); }
+  .intro-copy { justify-self: center; max-width: 44ch; font-size: clamp(.88rem, 3.65vw, 1.04rem); }
+  .project-panel {
+    inset: 0; width: 100%; flex-direction: column; justify-content: space-between; gap: .75rem;
+    padding: calc(4.2rem + env(safe-area-inset-top)) var(--safe-x) calc(.95rem + env(safe-area-inset-bottom));
+    background: linear-gradient(color-mix(in srgb, var(--bg) 85%, transparent) 0%, transparent 33% 55%, color-mix(in srgb, var(--bg) 94%, transparent) 78%);
+  }
+  .project-name { width: 100%; }
+  .project-head { justify-content: flex-start; gap: 1rem; }
+  .project-name h2 { font-size: 1.875rem; }
+  .project-details { grid-template-columns: minmax(0, 1fr) minmax(3.9rem, auto); gap: .4rem 1.5rem; }
+  .project-details p { font-size: .8rem; }
+  .panel-label { color: color-mix(in srgb, var(--text) 86%, var(--bg)); letter-spacing: .12em; font-size: .75rem; }
+  #close-project { inset: calc(3.1rem + env(safe-area-inset-top)) 0 auto auto; transform: none; right: var(--safe-x); padding-inline: 0; }
+  #slide-zone { z-index: 1; inset: 29% 0 32%; }
+}
+@media (max-width: 767px), (max-aspect-ratio: 4 / 3) {
+  #open-cuenna { left: 50%; width: 88vw; }
+  body[data-graphics="webgl"] #open-cuenna { left: 50%; width: 95vw; }
+  .work-list { inset: 26% 0 auto; }
+  .work-list h2 { font-size: 1.45rem; }
+  .cover-label { display: block; }
+  .fallback-strip { width: 88vw; }
+  #menu { inset: calc(100% + .35rem) var(--safe-x) auto; width: auto; }
+  .menu-links { text-align: right; }
+}
+@media (max-width: 47.99rem) {
+  .contact-card h2 { font-size: 1.875rem; }
+  .contact-card { padding-inline: .5rem; }
+  .contact-links { gap: .5rem 1rem; }
+}
+@media (max-width: 369px) {
+  .header { font-size: .8rem; }
+  .header-actions { gap: .65rem; }
+  .header .talk { display: none; }
+  .project-details { gap: .4rem .7rem; }
+}
+@media (max-height: 450px) {
+  #intro { padding-block: max(3.05rem, env(safe-area-inset-top)) max(.2rem, env(safe-area-inset-bottom)); }
+  #intro-lanyard { height: min(28dvh, 9rem); }
+  #intro-title { font-size: clamp(1.1rem, 4.4vw, 1.85rem); }
+  .intro-copy { line-height: 1.3; }
+  .project-panel { inset: auto var(--safe-x) 1rem; width: auto; padding: 0; flex-direction: row; background: none; }
+  .project-name { width: auto; }
+  #close-project { top: 2.75rem; }
+  .contact-card h2 { font-size: 1.5rem; }
+  .contact-links { top: calc(100% + .75rem); }
+  .contact-foot { display: none; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .intro-inner {
+    grid-template-columns: minmax(8rem, .85fr) minmax(0, 1.15fr);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "lanyard title" "lanyard copy";
+    width: min(100%, 48rem);
+    text-align: left;
+  }
+  #intro-lanyard { height: 100%; }
+  #intro-title, .intro-copy { justify-self: start; }
+  #intro-title { align-self: end; }
+  .intro-copy { align-self: start; }
+}
+body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="off"] *::after {
+  animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important;
+}
+  </style>
+</head>
+<body data-stage="intro" data-detail="closed" data-graphics="fallback" data-motion="on" data-loading>
+  <div class="loader" role="status" aria-label="Loading">
+    <span>Loading</span><i aria-hidden="true"></i>
+  </div>
+  <div class="fallback" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="page-scroll" id="scroller" tabindex="0" aria-label="Scroll through the experience">
+    <div id="spacer" aria-hidden="true"></div>
+  </div>
+
+  <button type="button" id="menu-backdrop" aria-hidden="true" tabindex="-1"></button>
+  <header class="header">
+    <div class="container header-row">
+      <a href="#intro" class="wordmark" data-go="intro">Junior Hu</a>
+      <div class="header-actions">
+        <a href="#contact" class="talk" data-go="contact"><span data-scramble>Let’s talk</span><i aria-hidden="true"></i></a>
+        <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span data-scramble>Menu</span><i class="menu-icon" aria-hidden="true"></i></button>
+        <button id="exit-experience" type="button" aria-label="Exit experience"><span data-scramble>Exit</span> ×</button>
+      </div>
+      <nav id="menu" aria-label="Experience menu">
+        <a href="#intro" data-go="intro"><span data-scramble>Home</span><span>01</span></a>
+        <a href="#work" data-go="work"><span data-scramble>Work</span><span>02</span></a>
+        <a href="#contact" data-go="contact"><span data-scramble>Contact</span><span>03</span></a>
+        <div class="menu-links">
+          <a href="mailto:b1ght18@163.com"><span data-scramble>Email</span></a>
+          <a href="https://linkedin.com/in/bohanhu118" target="_blank" rel="noopener noreferrer"><span data-scramble>LinkedIn</span></a>
+          <a href="https://github.com/b1ght18" target="_blank" rel="noopener noreferrer"><span data-scramble>GitHub</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro" aria-labelledby="intro-title">
+      <div class="container intro-inner">
+        <h1 id="intro-title" data-scramble>Welcome to Junior’s Project Page.</h1>
+        <div id="intro-lanyard" data-lenis-prevent data-lanyard-ready="false" data-side="front" data-dragging="false">
+          <canvas class="lanyard-canvas" aria-hidden="true"></canvas>
+          <span class="lanyard-strap" aria-hidden="true"></span>
+          <button id="lanyard-badge" type="button" aria-label="Flip portrait badge" aria-pressed="false">
+            <span class="lanyard-card lanyard-front" aria-hidden="true">
+              <img src="../assets/junior-lanyard-portrait.webp" alt="" width="720" height="1009">
+              <span>Junior Hu</span>
+            </span>
+            <span class="lanyard-card lanyard-back" aria-hidden="true"><span>Junior Hu</span><span>Project Page</span></span>
+          </button>
+        </div>
+        <p class="intro-copy">I’m currently learning many things, and I believe that everyday is a learning opportunity. You can access all my open-source projects here.</p>
+      </div>
+      <a class="scroll-next" href="#work" data-go="work"><span data-scramble>Selected work</span> <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="container work-list">
+        <h2 id="work-title">Selected work</h2>
+        <button id="open-cuenna-list" type="button"><span data-scramble>[01] Cuenna</span></button>
+      </div>
+      <button id="open-cuenna" type="button" aria-label="Open Cuenna project" aria-controls="project">
+        <span class="cover-label">Cuenna</span>
+      </button>
+    </section>
+
+    <section id="project" aria-labelledby="project-title">
+      <div class="fallback-strip" aria-hidden="true">
+        <img id="fallback-slide" src="../assets/cuenna/home.webp" width="1440" height="810" alt="">
+      </div>
+      <div id="slide-zone" aria-hidden="true"></div>
+      <button id="close-project" type="button" aria-label="Close project">&gt; <span data-scramble>Close</span> &lt;</button>
+      <div class="project-panel">
+        <div class="project-name">
+          <div class="project-head"><span class="panel-label">Project</span><span id="slide-count">01 / 03</span></div>
+          <h2 id="project-title">Cuenna</h2>
+        </div>
+        <div class="project-details">
+          <div class="project-info">
+            <h3 class="panel-label">Info</h3>
+            <p lang="zh-CN">从连续音频出发，探索结合画面和文本线索，帮助机器人与智能设备理解周围的事件和状态变化。</p>
+          </div>
+          <div class="project-role">
+            <h3 class="panel-label">Role</h3>
+            <p>Product Lead</p>
+          </div>
+          <div class="slide-controls" aria-label="Cuenna project screenshots">
+            <button id="slide-prev" class="step" type="button" aria-label="Previous screenshot">‹</button>
+            <div id="slides" role="group" aria-label="Select a screenshot">
+              <button type="button" aria-label="Cuenna home screen" aria-pressed="true"><img src="../assets/cuenna/home-thumb.webp" alt="" width="384" height="216"></button>
+              <button type="button" aria-label="Cuenna audiovisual scene" aria-pressed="false"><img src="../assets/cuenna/scene-thumb.webp" alt="" width="384" height="216"></button>
+              <button type="button" aria-label="Cuenna applications" aria-pressed="false"><img src="../assets/cuenna/scenarios-thumb.webp" alt="" width="384" height="216"></button>
+            </div>
+            <button id="slide-next" class="step" type="button" aria-label="Next screenshot">›</button>
+          </div>
+          <p id="slide-announcement" class="sr-only" role="status" aria-live="polite">Screenshot 1 of 3. Cuenna home screen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-center">
+        <a class="contact-card" href="mailto:b1ght18@163.com">
+          <i class="contact-mark" aria-hidden="true">☺</i>
+          <span class="crosshair tl" aria-hidden="true"></span><span class="crosshair tr" aria-hidden="true"></span>
+          <span class="crosshair bl" aria-hidden="true"></span><span class="crosshair br" aria-hidden="true"></span>
+          <h2 id="contact-title">Let’s talk about<br>your next project</h2>
+          <p>Research, engineering and product ideas</p>
+        </a>
+        <div class="contact-links">
+          <a href="https://linkedin.com/in/bohanhu118" target="_blank" rel="noopener noreferrer"><span data-scramble>LinkedIn</span></a>
+          <a href="https://github.com/b1ght18" target="_blank" rel="noopener noreferrer"><span data-scramble>GitHub</span></a>
+          <a href="mailto:b1ght18@163.com"><span data-scramble>Mail</span></a>
+        </div>
+      </div>
+      <footer class="container contact-foot">
+        <a href="#work" data-go="work">&gt; <span data-scramble>Back to work</span> &lt;</a>
+        <span>Junior Hu</span><span>©2026</span>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module">
+function createCrtRenderer(THREE, canvas) {
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: false,
+    alpha: false,
+    powerPreference: 'high-performance',
+  })
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace
+  renderer.toneMapping = THREE.NoToneMapping
+
+  const frameTarget = new THREE.WebGLRenderTarget(1, 1, {
+    type: renderer.extensions.has('EXT_color_buffer_float') ? THREE.HalfFloatType : THREE.UnsignedByteType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthBuffer: true,
+  })
+  const resolution = new THREE.Vector2(1, 1)
+  const uniforms = {
+    inputFrame: { value: frameTarget.texture },
+    resolution: { value: resolution },
+    aspect: { value: 1 },
+    fish: { value: 0 },
+    bulge: { value: 0.048 },
+    vignette: { value: 0.595 },
+    saturation: { value: 1.25 },
+    glowTint: { value: new THREE.Vector3(.72, .90, 1) },
+    motionOn: { value: 1 },
+    detailView: { value: 0 },
+    phase: { value: 0 },
+    tapeFrame: { value: 0 },
+    trackingY: { value: 0.5 },
+    handOffset: { value: new THREE.Vector2() },
+  }
+
+  const material = new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3,
+    uniforms,
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+    vertexShader: `
+      out vec2 screenUv;
+
+      void main() {
+        screenUv = uv;
+        gl_Position = vec4(position.xy, 0.0, 1.0);
+      }
+    `,
+    fragmentShader: `
+      in vec2 screenUv;
+      out vec4 crtColor;
+
+      uniform sampler2D inputFrame;
+      uniform vec2 resolution;
+      uniform float aspect;
+      uniform float fish;
+      uniform float bulge;
+      uniform float vignette;
+      uniform float saturation;
+      uniform vec3 glowTint;
+      uniform float motionOn;
+      uniform float detailView;
+      uniform float phase;
+      uniform int tapeFrame;
+      uniform float trackingY;
+      uniform vec2 handOffset;
+
+      const float TAU = 6.28318530718;
+      const vec2 tubeSize = vec2(0.98, 1.0);
+      const vec3 yWeights = vec3(0.299, 0.587, 0.114);
+
+      float randomValue(uint seed) {
+        uint state = seed * 747796405u + 2891336453u;
+        uint shifted = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
+        return float((shifted >> 22u) ^ shifted) / 4294967295.0;
+      }
+
+      vec3 tapeSample(vec2 lookup) {
+        return texture(inputFrame, clamp(lookup, 0.0005, 0.9995)).rgb;
+      }
+
+      vec3 wideSample(vec2 lookup, float spacing) {
+        vec2 stepX = vec2(spacing, 0.0);
+        return (tapeSample(lookup - 2.0 * stepX) + 2.0 * tapeSample(lookup - stepX)
+          + 3.0 * tapeSample(lookup) + 2.0 * tapeSample(lookup + stepX)
+          + tapeSample(lookup + 2.0 * stepX)) / 9.0;
+      }
+
+      float roundedDistance(vec2 p, vec2 halfSize) {
+        const float radius = 0.14;
+        vec2 q = abs(p) - halfSize + radius;
+        return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
+      }
+
+      void main() {
+        vec2 e = (screenUv - 0.5) * 2.0;
+        vec2 edge = e / tubeSize;
+        vec2 corner = 1.0 / tubeSize;
+        vec2 tube = e * (1.0 + dot(edge, edge) * bulge) / (1.0 + dot(corner, corner) * bulge) * 0.5 + 0.5;
+        vec2 halfSize = vec2(aspect * tubeSize.x, 1.0);
+        float edgeDistance = roundedDistance(edge * halfSize, halfSize);
+        float edgeSoftness = max(fwidth(edgeDistance), 0.004);
+        if (edgeDistance >= 0.0) {
+          crtColor = vec4(0.0, 0.0, 0.0, 1.0);
+          return;
+        }
+
+        vec2 lookup = (tube - 0.5) / 1.06 + 0.5 + handOffset;
+        vec2 ratio = vec2(aspect, 1.0);
+        vec2 r = (lookup - 0.5) * 2.0 * ratio;
+        vec2 bend = (1.0 - r.yx * r.yx) * r * fish * 1.2;
+        lookup = (r - bend) / ratio * 0.5 + 0.5;
+
+        float tapeWidth = 1.15 / (aspect * tubeSize.x);
+        float lines = min(resolution.y, 1700.0);
+        uint line = uint(floor(tube.y * lines));
+        uint seed = line + uint(tapeFrame) * 1013u;
+        float jitterA = randomValue(seed);
+        float jitterB = randomValue(seed + 27169u);
+        float tapeMotion = motionOn * mix(1.0, 0.24, detailView);
+        float band = (1.0 - smoothstep(0.0, 0.07, abs(tube.y - trackingY))) * 0.35 * tapeMotion;
+        lookup.x += ((jitterA - 0.5) * 0.0011 * tapeMotion
+          + sin(tube.y * 9.0 + phase * TAU * 4.0) * 0.000528 * tapeMotion
+          + ((jitterB - 0.5) * 0.08 + 0.015) * band) * tapeWidth;
+
+        float blurScale = 1.0 + 2.0 * band;
+        vec2 tap = vec2(blurScale / resolution.x, 0.0);
+        vec3 narrow = 0.15 * tapeSample(lookup + tap) + 0.4 * tapeSample(lookup)
+          + 0.27 * tapeSample(lookup - tap) + 0.18 * tapeSample(lookup - 2.0 * tap);
+        float yNarrow = dot(yWeights, narrow);
+        float yGhost = dot(yWeights, tapeSample(lookup - vec2(tapeWidth * 0.018, 0.0)));
+        float spacing = 2.0 * 0.16 * 0.006 * tapeWidth * blurScale;
+        vec3 wideChroma = wideSample(lookup - vec2(0.4 * 0.008 * tapeWidth, 0.0), spacing);
+        float yWide = dot(yWeights, wideSample(lookup, spacing));
+        float luma = mix(yNarrow + (yNarrow - yWide) * 0.9 + (yGhost - yNarrow) * 0.08, yWide, band * 0.3);
+        vec2 chroma = vec2(dot(wideChroma, vec3(0.596, -0.274, -0.322)),
+          dot(wideChroma, vec3(0.211, -0.523, 0.312))) * saturation * (1.0 - band * 0.6);
+
+        if (motionOn > 0.0) {
+          uint grainSeed = seed + uint(floor(tube.x * 320.0)) * 313u;
+          uint chromaSeed = line / 2u + uint(floor(tube.x * 28.0)) * 547u + uint(tapeFrame) * 269u;
+          luma += (randomValue(grainSeed) - 0.5) * 0.072 * tapeMotion;
+          chroma += (vec2(randomValue(chromaSeed), randomValue(chromaSeed + 3721u)) - 0.5) * 0.072 * tapeMotion;
+
+          float cell = tube.x * 40.0;
+          uint dropoutSeed = seed + uint(floor(cell)) * 2339u;
+          float threshold = 1.0 - (0.11 * 0.0012 + band * 0.05);
+          luma += step(threshold, randomValue(dropoutSeed)) * sqrt(1.0 - fract(cell)) * 0.7 * tapeMotion;
+          luma = mix(luma, randomValue(grainSeed + 761u) * 0.9, band * jitterB * 0.55);
+        }
+
+        vec3 color = vec3(luma) + vec3(
+          dot(chroma, vec2(0.956, 0.621)),
+          dot(chroma, vec2(-0.272, -0.647)),
+          dot(chroma, vec2(-1.106, 1.703))
+        ) + 0.012;
+        float hum = 1.0 - 0.12 * motionOn * (sin((tube.y - phase * 3.0) * TAU) * 0.5 + 0.5);
+        float flicker = 1.0 + (randomValue(uint(tapeFrame) + 757u) - 0.5) * 0.04 * motionOn;
+        float vig = 1.0 - vignette * pow(smoothstep(-0.45, 0.0, edgeDistance), 1.5);
+        float scanPitch = clamp(resolution.y / 440.0, 2.2, 4.0);
+        float scan = 1.0 - 0.034 * (sin(gl_FragCoord.y * TAU / scanPitch) * 0.5 + 0.5);
+        vec3 glow = mix(glowTint, vec3(1.0), detailView) * yWide * yWide * 0.21;
+        float tubeMask = 1.0 - smoothstep(-edgeSoftness, 0.0, edgeDistance);
+        crtColor = vec4(max((color * hum * flicker * scan + glow * 0.5) * vig, 0.0) * tubeMask, 1.0);
+      }
+    `,
+  })
+
+  const postScene = new THREE.Scene()
+  const postCamera = new THREE.Camera()
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material)
+  quad.frustumCulled = false
+  postScene.add(quad)
+
+  let phone = false
+  const tau = 2 * Math.PI
+
+  function tapeRandom(seed) {
+    const state = (Math.imul(seed, 747796405) + 2891336453) >>> 0
+    const shifted = Math.imul((state >>> ((state >>> 28) + 4)) ^ state, 277803737) >>> 0
+    return ((shifted >>> 22) ^ shifted) >>> 0
+  }
+
+  function resize(width, height) {
+    width = Math.max(1, Math.round(width))
+    height = Math.max(1, Math.round(height))
+    const aspect = width / height
+    phone = width < 768 || aspect < 4 / 3
+    const samples = phone ? 0 : Math.min(4, renderer.capabilities.maxSamples)
+    if (frameTarget.samples !== samples) {
+      frameTarget.dispose()
+      frameTarget.samples = samples
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.6))
+    renderer.setSize(width, height, false)
+    renderer.getDrawingBufferSize(resolution)
+    frameTarget.setSize(resolution.x, resolution.y)
+    uniforms.aspect.value = aspect
+  }
+
+  function draw(scene, camera, time, motion, detailView) {
+    const strength = Number(canvas.dataset.crtOpen ?? 1)
+    const open = Number.isFinite(strength) ? Math.min(1, Math.max(0, strength)) : 1
+    const phase = motion ? (time % 12) / 12 : 0
+    const frame = Math.floor(phase * 360)
+    const angle = frame / 360 * tau
+
+    uniforms.fish.value = (phone ? 0.2 : 0.1) * (1 - open)
+    uniforms.bulge.value = phone ? 0.012 : 0.12 * (1 - 0.6 * open)
+    uniforms.vignette.value = 0.595 * open
+    uniforms.saturation.value = 1 + 0.25 * open
+    uniforms.motionOn.value = motion ? 1 : 0
+    uniforms.detailView.value = detailView
+    uniforms.phase.value = phase
+    uniforms.tapeFrame.value = frame
+    uniforms.trackingY.value = Math.sin(phase * tau + 0.6) * 0.55 + 0.5
+      + (tapeRandom(frame + 911) / 4294967295 - 0.5) * 0.02
+    uniforms.handOffset.value.set(
+      motion ? 0.003 * Math.sin(2 * angle + 0.5) + 0.002 * Math.sin(3 * angle) : 0,
+      motion ? 0.002 * Math.sin(5 * angle + 2) + 0.0015 * Math.sin(7 * angle + 1) + 0.00075 * Math.sin(13 * angle) : 0,
+    )
+
+    renderer.setRenderTarget(frameTarget)
+    renderer.render(scene, camera)
+    renderer.setRenderTarget(null)
+    renderer.render(postScene, postCamera)
+  }
+
+  return { resize, draw }
+}
+
+function createExperienceScene(THREE, assets) {
+  const scene = new THREE.Scene()
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 24)
+  camera.position.z = 8
+  const lowTier = window.matchMedia('(max-width: 767px), (max-aspect-ratio: 4/3)').matches || (navigator.deviceMemory ?? 8) <= 4
+  const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x))
+  const smooth = (a, b, x) => {
+    const t = clamp((x - a) / (b - a))
+    return t * t * (3 - 2 * t)
+  }
+  const mix = (a, b, x) => a + (b - a) * x
+  const random = (n) => {
+    const v = Math.sin(n * 91.734 + 17.391) * 43758.5453
+    return v - Math.floor(v)
+  }
+  const loadedTextures = new Set()
+  const tone = { value: new THREE.Vector3(.52, 1.74, 1.5) }
+  const paperTop = { value: new THREE.Vector3(.937, .973, 1) }
+  const paperBottom = { value: new THREE.Vector3(.70, .79, .89) }
+  const backgroundUniforms = {
+    uTone: tone,
+    uPaperTop: paperTop,
+    uPaperBottom: paperBottom,
+    uWork: { value: 0 },
+    uRoom: { value: 0 },
+    uContact: { value: 0 },
+    uAspect: { value: 1 },
+    uTime: { value: 0 },
+    uPointer: { value: new THREE.Vector2() },
+    uPointerTrail: { value: new THREE.Vector2() },
+    uBlockPulse: { value: new THREE.Vector2() },
+    uBlockAge: { value: 2 },
+    uBlockStrength: { value: 0 },
+    uTerminal: { value: makeTerminal() },
+  }
+  const background = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: backgroundUniforms,
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = vec4(position.xy, 0.999, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      uniform float uWork, uRoom, uContact, uAspect, uTime;
+      uniform float uBlockAge, uBlockStrength;
+      uniform vec2 uPointer, uPointerTrail, uBlockPulse;
+      uniform vec3 uTone, uPaperTop, uPaperBottom;
+      uniform sampler2D uTerminal;
+
+      void main() {
+        vec2 p = 2.0 * vUv - 1.0;
+        float glow = exp(-2.4 * dot(p * vec2(0.9, 1.0), p * vec2(0.9, 1.0)));
+        vec3 color = vec3(0.015, 0.009, 0.023) + vec3(0.04, 0.017, 0.064) * glow;
+        vec2 ratio = vec2(uAspect, 1.0);
+        vec2 screen = p * ratio;
+        vec2 primary = screen * 3.8;
+        vec2 center = (floor(primary) + 0.5) / 3.8;
+        float nearBadge = length((center - vec2(0.0, -.25)) * vec2(1.55, 1.0));
+        vec2 cursor = uPointer * ratio;
+        vec2 trail = uPointerTrail * ratio;
+        vec2 direction = cursor - trail;
+        vec2 nearest = trail + direction * clamp(dot(center - trail, direction) / max(dot(direction, direction), 0.001), 0.0, 1.0);
+        float nearCursor = (1.0 - smoothstep(0.08, 0.65, length(center - nearest))) * uBlockStrength;
+        float detail = max(1.0 - smoothstep(0.22, 0.95, nearBadge), nearCursor);
+        float divisions = detail > 0.68 ? 4.0 : detail > 0.21 ? 2.0 : 1.0;
+        vec2 gridCoord = primary * divisions;
+        vec2 gridDistance = abs(fract(gridCoord + 0.5) - 0.5);
+        vec2 lineWidth = fwidth(gridCoord);
+        vec2 lines = 1.0 - smoothstep(lineWidth * 0.25, lineWidth * 1.3, gridDistance);
+        float gridGlow = max(lines.x, lines.y) * mix(0.23, 0.78, max(glow, nearCursor));
+        vec2 smallCell = (floor(gridCoord) + 0.5) / (3.8 * divisions);
+        float ripple = (1.0 - smoothstep(0.02, 0.15, abs(length(smallCell - uBlockPulse * ratio) - uBlockAge * 1.24)))
+          * (1.0 - smoothstep(0.0, 1.0, uBlockAge));
+        float cellInk = fract(sin(dot(smallCell, vec2(163.8, 74.1))) * 4173.61);
+        float block = nearCursor * nearCursor * step(0.44, cellInk) * 0.23 + ripple * 0.17;
+        color += vec3(0.19, 0.11, 0.26) * gridGlow + vec3(0.34, 0.17, 0.44) * block;
+        vec2 term = vec2(vUv.x * max(1.0, uAspect / 1.55), vUv.y - uTime * 0.025);
+        float logInk = texture2D(uTerminal, fract(term)).a;
+        vec3 paper = mix(uPaperBottom, uPaperTop, vUv.y);
+        paper -= vec3(0.142, 0.155, 0.138) * logInk;
+        color = mix(color * uTone, paper, uWork);
+
+        vec3 contact = vec3(.018, .009, .031) + vec3(.071, .026, .111) * glow;
+        color = mix(color, contact * uTone, uContact);
+
+        vec2 room = p - uPointer * vec2(0.027, 0.018);
+        float horizon = -.20;
+        float wall = 1.0 - smoothstep(.57, 1.0, abs(room.x));
+        float galleryLight = exp(-6.0 * pow(room.x + .02, 2.0) - 3.4 * pow(room.y - .24, 2.0));
+        vec3 roomColor = vec3(.019, .012, .026) + wall * vec3(.036, .022, .050);
+        roomColor += galleryLight * vec3(.096, .058, .118);
+        float sideJoin = 1.0 - smoothstep(.001, .005, abs(abs(room.x) - (.72 - .16 * abs(room.y))));
+        roomColor += sideJoin * vec3(.043, .028, .058);
+        if (room.y < horizon) {
+          float floorDist = max(horizon - room.y, .014);
+          float path = room.x / floorDist;
+          float tiles = 1.0 - smoothstep(.010, .055, abs(fract(path * .53) - .5));
+          float cross = 1.0 - smoothstep(.012, .055, abs(fract(.42 / floorDist) - .5));
+          vec3 floorColor = mix(vec3(.063, .038, .079), vec3(.019, .012, .026), smoothstep(.03, .82, floorDist));
+          roomColor = floorColor + vec3(.044, .027, .058) * max(tiles, cross) * smoothstep(.03, .20, floorDist);
+        }
+        color = mix(color, roomColor * uTone, uRoom);
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `,
+  }))
+  background.frustumCulled = false
+  background.renderOrder = -12
+  scene.add(background)
+
+  const cover = new THREE.Group()
+  const strip = new THREE.Group()
+  const contact = new THREE.Group()
+  scene.add(cover, strip, contact)
+
+  const pointerAt = new THREE.Vector2()
+  const pointerTrail = new THREE.Vector2()
+  const blockPulse = new THREE.Vector2()
+  const contactUniforms = {
+    uTone: tone,
+    uOpacity: { value: 0 },
+    uSize: { value: 2 },
+    uPixelRatio: { value: 1 },
+    uPointer: { value: new THREE.Vector2() },
+    uTrail: { value: new THREE.Vector2() },
+    uInfluence: { value: 0 },
+    uTime: { value: 0 },
+  }
+  const fallbackCover = makeFallback('Cuenna', 'MULTIMODAL AUDIO INTELLIGENCE')
+  const coverPanel = makePanel(fallbackCover, 1, 65 / 42)
+  cover.add(coverPanel)
+  const slidePanels = assets.slides.map((_, index) => {
+    const panel = makePanel(fallbackCover, 3 + index, 16 / 9)
+    strip.add(panel)
+    return panel
+  })
+
+  let aspect = 1
+  let width = 1
+  let height = 1
+  let phone = true
+  let firstTime
+  let priorTime
+  let slideOffset = 0
+  let influence = 0
+  let blockStrength = 0
+  let lastPulse = -2
+  let priorPointing = false
+  let cloud
+
+  const ready = Promise.all(assets.slides.map(load)).then(slideImages => {
+    for (const [index, image] of slideImages.entries()) {
+      if (!image) continue
+      const uniforms = slidePanels[index].material.uniforms
+      uniforms.uTexture.value = toTexture(image)
+      uniforms.uImageAspect.value = image.naturalWidth / image.naturalHeight
+      if (index === 0) {
+        coverPanel.material.uniforms.uTexture.value = uniforms.uTexture.value
+        coverPanel.material.uniforms.uImageAspect.value = uniforms.uImageAspect.value
+      }
+    }
+    const contactImage = slideImages[1] || slideImages[0]
+    const cols = lowTier ? 250 : 380
+    const rows = lowTier ? 132 : 202
+    const contactPixels = contactImage
+      ? readPixels(contactImage, cols, rows, slideImages[1] ? [.015, .116, .967, .668] : [0, .14, 1, .72])
+      : null
+    makeContactCloud(contactPixels, cols, rows)
+  })
+
+  function load(src) {
+    if (!src) return Promise.resolve(null)
+    return new Promise(resolve => {
+      const image = new Image()
+      let settled = false
+      const finish = value => {
+        if (settled) return
+        settled = true
+        window.clearTimeout(timer)
+        image.onload = null
+        image.onerror = null
+        resolve(value)
+      }
+      const timer = window.setTimeout(() => finish(null), 4500)
+      image.onload = () => finish(image)
+      image.onerror = () => finish(null)
+      image.decoding = 'async'
+      image.src = src
+    })
+  }
+
+  function toTexture(source) {
+    const texture = new THREE.Texture(source)
+    texture.colorSpace = THREE.NoColorSpace
+    texture.minFilter = THREE.LinearMipmapLinearFilter
+    texture.magFilter = THREE.LinearFilter
+    texture.anisotropy = 4
+    texture.needsUpdate = true
+    loadedTextures.add(texture)
+    return texture
+  }
+
+  function makeTerminal() {
+    const sheet = document.createElement('canvas')
+    sheet.width = 1440
+    sheet.height = 900
+    const context = sheet.getContext('2d')
+    const text = [
+      'junior@audio-lab:~$ cd ~/projects/cuenna',
+      '', 'CUENNA / MULTIMODAL AUDIO INTELLIGENCE',
+      'initializing sound, vision and text…',
+      '[01] audio stream      ........... READY',
+      '[02] visual context    ........... READY',
+      '[03] temporal signal   ........... READY',
+      '', '$ tail -f /var/log/signal.log',
+      'sensor audio:  context received',
+      'vision frame:  aligned to event window',
+      'event ledger:  state change structured',
+      'analysis:      multiple observations joined',
+      'audio:         evidence window selected',
+      'device:        uncertainty explicit',
+      '', '$ ls ./selected-work',
+      'cuenna/   scene/   screenshots/',
+      '', 'sound, vision, text.',
+      'junior@audio-lab:~/projects/cuenna$ _',
+    ]
+    if (context) {
+      context.font = '18px ui-monospace, Menlo, Consolas, monospace'
+      context.fillStyle = 'rgba(255,255,255,.79)'
+      context.filter = 'blur(1.5px)'
+      for (let i = 0; i < 36; i++) {
+        context.fillText(text[i % text.length], 26, 22 + i * 25)
+        context.fillText(text[(i + 8) % text.length], 754, 22 + i * 25)
+      }
+    }
+    const texture = new THREE.CanvasTexture(sheet)
+    texture.colorSpace = THREE.NoColorSpace
+    loadedTextures.add(texture)
+    return texture
+  }
+
+  function makeFallback(title, subtitle) {
+    const picture = document.createElement('canvas')
+    picture.width = 960
+    picture.height = 540
+    const context = picture.getContext('2d')
+    if (context) {
+      const ink = context.createLinearGradient(0, 0, 960, 540)
+      ink.addColorStop(0, '#21102e')
+      ink.addColorStop(1, '#08060e')
+      context.fillStyle = ink
+      context.fillRect(0, 0, 960, 540)
+      context.lineWidth = 1
+      for (let row = 0; row < 56; row++) {
+        context.beginPath()
+        context.strokeStyle = `rgba(216,181,255,${.08 + row / 560})`
+        for (let x = 0; x < 960; x += 3) {
+          const envelope = Math.exp(-Math.pow((x - 505) / 275, 2))
+          const y = 320 + row * 1.25 + 68 * envelope * Math.sin(x / 133 + row * .064)
+          if (x === 0) context.moveTo(x, y)
+          else context.lineTo(x, y)
+        }
+        context.stroke()
+      }
+      context.fillStyle = '#efddff'
+      context.font = '500 105px ui-monospace, Menlo, monospace'
+      context.fillText(title, 72, 218)
+      context.font = '20px ui-monospace, Menlo, monospace'
+      context.fillText(subtitle, 81, 269)
+    }
+    return toTexture(picture)
+  }
+
+  function readPixels(image, cols, rows, crop = [0, 0, 1, 1]) {
+    try {
+      const canvas = document.createElement('canvas')
+      canvas.width = cols
+      canvas.height = rows
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+      if (!context) return null
+      const [x, y, w, h] = crop
+      context.drawImage(image, x * image.width, y * image.height, w * image.width, h * image.height, 0, 0, cols, rows)
+      return { cols, rows, data: context.getImageData(0, 0, cols, rows).data }
+    } catch {
+      return null
+    }
+  }
+
+  function makePanel(texture, order, frameAspect) {
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
+      uniforms: {
+        uTone: tone,
+        uTexture: { value: texture },
+        uOpacity: { value: 1 },
+        uFrameAspect: { value: frameAspect },
+        uImageAspect: { value: 16 / 9 },
+        uTint: { value: 0 },
+        uEdgeFade: { value: 0 },
+      },
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+      transparent: true,
+      vertexShader: `
+        varying vec2 vUv;
+        varying float vScreenX;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          vScreenX = gl_Position.x / gl_Position.w;
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        varying float vScreenX;
+        uniform sampler2D uTexture;
+        uniform vec3 uTone;
+        uniform float uOpacity, uFrameAspect, uImageAspect, uTint, uEdgeFade;
+        void main() {
+          vec2 p = abs(vUv - .5);
+          vec2 q = p - vec2(.463) + .018;
+          float panelDistance = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - .018;
+          float pixel = max(fwidth(panelDistance), .001);
+          float alpha = 1.0 - smoothstep(-pixel, pixel, panelDistance);
+          alpha *= 1.0 - smoothstep(.88, .97, abs(vScreenX)) * uEdgeFade;
+          if (alpha < .01) discard;
+          float imageFit = uImageAspect / uFrameAspect;
+          vec2 imageSize = .89 * vec2(min(1.0, imageFit), min(1.0, 1.0 / imageFit));
+          vec2 sampleUv = (vUv - .5) / imageSize + .5;
+          vec3 source = texture2D(uTexture, clamp(sampleUv, 0.0, 1.0)).rgb;
+          vec2 imageEdge = p - imageSize * .5;
+          float imageMask = 1.0 - smoothstep(-pixel, pixel, max(imageEdge.x, imageEdge.y));
+          vec3 sideColor = source * vec3(.78, .65, .94) + vec3(.035, .018, .07);
+          source = mix(source, min(sideColor * uTone, vec3(1.0)), uTint);
+          float rim = smoothstep(-.012, -.002, panelDistance);
+          vec3 matte = mix(vec3(.052, .036, .068), vec3(.34, .25, .40), rim * .62) * uTone;
+          gl_FragColor = vec4(mix(matte, source, imageMask), alpha * uOpacity);
+        }
+      `,
+    }))
+    panel.renderOrder = order
+    return panel
+  }
+
+  function makeContactCloud(pixels, cols, rows) {
+    const positions = new Float32Array(cols * rows * 3)
+    const colors = new Float32Array(positions.length)
+    const seeds = new Float32Array(cols * rows)
+    const channels = pixels?.data
+    const read = index => channels
+      ? (.21 * channels[4 * index] + .72 * channels[4 * index + 1] + .07 * channels[4 * index + 2]) / 255
+      : .47 + .24 * Math.sin(index / rows * .91)
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const index = x + y * cols
+        const offset = index * 3
+        const luminosity = read(index)
+        const grad = read(Math.min(x + 1, cols - 1) + y * cols) - read(Math.max(x - 1, 0) + y * cols)
+        const v = (y + .5) / rows
+        const u = (x + .5) / cols
+        const jitter = random(index * 13.777)
+        positions[offset] = 2 * u - 1 + (jitter - .5) * .002
+        positions[offset + 1] = 1 - 2 * v + (random(index * 17) - .5) * .004
+        positions[offset + 2] = (v - .5) * .47 + (luminosity - .55) * .33 + grad * .34
+        const signal = channels ? clamp((channels[4 * index + 2] - channels[4 * index + 1]) / 83) : .35
+        const bright = Math.pow(clamp(luminosity), 1.46) * (.82 + jitter * .18)
+        colors[offset] = .032 + bright * .344 + signal * .11
+        colors[offset + 1] = .013 + bright * .225 + signal * .025
+        colors[offset + 2] = .033 + bright * .475 + signal * .22
+        seeds[index] = jitter
+      }
+    }
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+    geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1))
+    cloud = new THREE.Points(geometry, new THREE.ShaderMaterial({
+      uniforms: contactUniforms,
+      toneMapped: false,
+      depthWrite: false,
+      transparent: true,
+      vertexShader: `
+        attribute vec3 color;
+        attribute float aSeed;
+        uniform float uSize, uTime, uPixelRatio, uInfluence;
+        uniform vec2 uPointer, uTrail;
+        varying vec3 vColor;
+        varying float vExcite, vFade;
+        void main() {
+          vec2 segment = uPointer - uTrail;
+          vec2 fromStart = position.xy - uTrail;
+          float along = clamp(dot(fromStart, segment) / max(.0001, dot(segment, segment)), 0.0, 1.0);
+          vec2 fromPointer = position.xy - (uTrail + along * segment);
+          vec2 corrected = fromPointer * vec2(1.55, 1.0);
+          float force = (1.0 - smoothstep(.018, .38, length(corrected))) * uInfluence;
+          vec3 move = vec3(position.x + position.z * uPointer.x * .09, position.y + position.z * uPointer.y * .06, position.z);
+          vec2 swirl = vec2(cos(aSeed * 27.9 + uTime * .48), sin(aSeed * 17.0 + uTime * .45));
+          move.xy += (normalize(fromPointer + vec2(.0001)) * (.08 + .23 * aSeed) + .075 * swirl) * force;
+          move.z += force * (.15 + .4 * aSeed);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(move, 1.0);
+          gl_PointSize = min(10.0, uSize * uPixelRatio * (.76 + aSeed * .42 + force * .72));
+          vColor = color;
+          vExcite = force;
+          vFade = 1.0 - smoothstep(.53, 1.0, max(abs(position.y), abs(position.x) * .79));
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vExcite, vFade;
+        uniform float uOpacity;
+        uniform vec3 uTone;
+        void main() {
+          vec2 p = gl_PointCoord - .5;
+          float shape = mix(max(abs(p.x), abs(p.y)), length(p), vExcite);
+          float alpha = (1.0 - smoothstep(.31, .5, shape)) * uOpacity * vFade * .93;
+          if (alpha < .015) discard;
+          vec3 color = min((vColor + vec3(.37, .18, .50) * vExcite) * uTone, vec3(1.0));
+          gl_FragColor = vec4(color, alpha);
+        }
+      `,
+    }))
+    cloud.frustumCulled = false
+    cloud.renderOrder = 1
+    contact.add(cloud)
+  }
+
+  function resize(nextWidth, nextHeight) {
+    width = Math.max(1, nextWidth)
+    height = Math.max(1, nextHeight)
+    aspect = width / height
+    phone = width < 768 || aspect < 4 / 3
+    camera.left = -aspect
+    camera.right = aspect
+    camera.updateProjectionMatrix()
+    backgroundUniforms.uAspect.value = aspect
+    contactUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, phone ? 1.45 : 1.55)
+    contactUniforms.uSize.value = clamp(width / (lowTier ? 195 : 345), 1.2, 3.3)
+  }
+
+  function update({ progress = 0, detail = 0, slide = 0, pointer, motion = true, time = 0 }) {
+    const p = clamp(progress, 0, 2)
+    const d = clamp(detail)
+    if (firstTime === undefined) firstTime = time
+    const dt = clamp(time - (priorTime ?? time), 0, .045)
+    priorTime = time
+    const clock = motion ? Math.max(0, time - firstTime) : 0
+    const arrived = smooth(0, 1, p)
+    const departed = smooth(1, 1.82, p)
+    const workOpacity = smooth(.10, .67, p) * (1 - smooth(1.31, 1.95, p))
+    const contactOpacity = smooth(1.18, 1.94, p) * (1 - d)
+    const detailOpacity = smooth(.13, .98, d)
+    const aimed = Boolean(motion && pointer?.active)
+    const f = 1 - Math.exp(-13 * dt)
+    pointerAt.lerp(new THREE.Vector2(aimed ? pointer.x : 0, aimed ? pointer.y : 0), f)
+    influence = motion ? mix(influence, aimed ? 1 : 0, 1 - Math.exp(-8 * dt)) : 0
+    const pointingAtIntro = aimed && p < 0.58 && d < 0.1
+    if (pointingAtIntro && (!priorPointing || (clock - lastPulse > 0.52 && pointerAt.distanceTo(pointerTrail) > 0.28))) {
+      blockPulse.copy(pointerAt)
+      lastPulse = clock
+    }
+    priorPointing = pointingAtIntro
+    blockStrength = motion ? mix(blockStrength, pointingAtIntro ? 1 : 0, 1 - Math.exp(-10 * dt)) : 0
+
+    backgroundUniforms.uWork.value = workOpacity
+    backgroundUniforms.uContact.value = contactOpacity
+    backgroundUniforms.uRoom.value = detailOpacity
+    backgroundUniforms.uPointer.value.copy(pointerAt)
+    backgroundUniforms.uPointerTrail.value.copy(pointerTrail)
+    backgroundUniforms.uBlockPulse.value.copy(blockPulse)
+    backgroundUniforms.uBlockAge.value = motion ? clock - lastPulse : 2
+    backgroundUniforms.uBlockStrength.value = blockStrength
+    backgroundUniforms.uTime.value = clock
+
+    const coverOpacity = smooth(.12, .87, p) * (1 - smooth(1.48, 1.97, p)) * (1 - smooth(.40, .84, d))
+    cover.visible = coverOpacity > .002
+    if (cover.visible) {
+      const cardWidth = Math.min(aspect * 2 * (phone ? .88 : .47), 2.65)
+      const scale = mix(.80, 1, arrived) * mix(1, .76, departed)
+      const coverZoom = 1 + .67 * smooth(0, .69, d)
+      const screenX = phone ? 0 : aspect * .21
+      coverPanel.scale.set(cardWidth * scale * coverZoom, cardWidth * 42 / 65 * scale * coverZoom, 1)
+      cover.position.set(mix(screenX + aspect * (-.9 * (1 - arrived) + .68 * departed), 0, d), -1.22 * (1 - arrived) + 1.34 * departed, 0)
+      cover.rotation.y = (-.36 * (1 - arrived) + .42 * departed + pointerAt.x * .018) * (1 - d)
+      coverPanel.material.uniforms.uOpacity.value = coverOpacity
+    }
+
+    strip.visible = d > .13
+    const count = slidePanels.length
+    if (strip.visible && count > 0) {
+      let difference = slide - slideOffset
+      if (difference > count / 2) difference -= count
+      if (difference < -count / 2) difference += count
+      slideOffset = motion ? (slideOffset + (1 - Math.exp(-11 * dt)) * difference + count) % count : slide
+      const visibleWidth = Math.min(aspect * 2 * (phone ? .88 : .52), 2.30)
+      const screenY = .12
+      strip.position.set(0, mix(.01, screenY, smooth(.10, 1, d)), 0)
+      for (const [index, panel] of slidePanels.entries()) {
+        const offset = ((index - slideOffset + count * 1.5) % count) - count / 2
+        const distance = Math.min(1, Math.abs(offset))
+        const side = smooth(0, 1, distance)
+        const panelWidth = visibleWidth * mix(1, phone ? .72 : .26, side) * mix(1.16, 1, detailOpacity)
+        const material = panel.material.uniforms
+        panel.scale.set(panelWidth, panelWidth * 9 / 16, 1)
+        panel.position.set(offset * visibleWidth * (phone ? 1.04 : .66), -side * .034, -side * .33)
+        panel.rotation.y = -offset * (phone ? .23 : .36) + pointerAt.x * .014 * side
+        panel.renderOrder = 4 + Math.round(10 * (1 - side))
+        material.uOpacity.value = detailOpacity * mix(1, phone ? 0 : .62, side)
+        material.uTint.value = side * .75
+        material.uEdgeFade.value = side
+      }
+    } else {
+      slideOffset = slide
+    }
+
+    contact.visible = contactOpacity > .003
+    if (contact.visible && cloud) {
+      const spread = Math.max(aspect * 1.13, 1.18)
+      const rise = smooth(1.30, 2, p)
+      contact.scale.set(spread * mix(.91, 1.02, rise), mix(.89, 1.10, rise), 1)
+      contact.position.set(pointerAt.x * .035 * rise, mix(-1.12, -.025, rise) + pointerAt.y * .026, 0)
+      contact.rotation.set(-pointerAt.y * .031, pointerAt.x * .055, 0)
+      contactUniforms.uOpacity.value = contactOpacity
+      contactUniforms.uInfluence.value = influence * rise
+      contactUniforms.uPointer.value.set(pointerAt.x * aspect / contact.scale.x, pointerAt.y / contact.scale.y)
+      contactUniforms.uTrail.value.set(pointerTrail.x * aspect / contact.scale.x, pointerTrail.y / contact.scale.y)
+      contactUniforms.uTime.value = clock
+    }
+    pointerTrail.lerp(pointerAt, 1 - Math.exp(-5.5 * dt))
+  }
+
+  function dispose() {
+    scene.traverse(object => {
+      object.geometry?.dispose()
+      object.material?.dispose()
+    })
+    for (const texture of loadedTextures) texture.dispose()
+  }
+
+  return { scene, camera, ready, resize, update, dispose }
+}
+
+import Lenis from './vendor/lenis.mjs'
+import { mountLanyard } from './lanyard.mjs'
+
+const body = document.body
+const byId = id => document.getElementById(id)
+const scroller = byId('scroller')
+const canvas = byId('gl')
+const loader = document.querySelector('.loader')
+const menu = byId('menu')
+const menuButton = byId('menu-button')
+const menuLabel = menuButton.querySelector('span')
+const slideButtons = [...byId('slides').querySelectorAll('button')]
+const projectButton = byId('open-cuenna')
+const closeButton = byId('close-project')
+const slideZone = byId('slide-zone')
+const theme = document.querySelector('meta[name="theme-color"]')
+const sections = Object.fromEntries(['intro', 'work', 'contact', 'project'].map(key => [key, byId(key)]))
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
+const assets = {
+  slides: ['home', 'scene', 'scenarios'].map(key => new URL(`../assets/cuenna/${key}.webp`, import.meta.url).href),
+}
+const lenis = new Lenis({
+  wrapper: scroller, content: byId('spacer'), autoRaf: false, touchMultiplier: 1.5, lerp: 0.08,
+})
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - ((-2 * t + 2) ** 3) / 2
+const pointer = { x: 0, y: 0, active: false }
+let parentMotion = true
+let motion = !reducedMotion.matches
+let detail = false
+let detailAmount = 0
+let selected = 0
+let stage = 'intro'
+let travel = 0
+let menuOpen = false
+let dragging
+let snapTimer
+let refresh = true
+let world
+let crt
+let entryLoaderTimer
+let exitStarted = false
+const lanyard = mountLanyard(byId('intro-lanyard'), { motion, visible: false })
+
+function updateThemeColor() {
+  const token = stage === 'work' && !detail ? '--work' : '--bg'
+  theme.content = getComputedStyle(body).getPropertyValue(token).trim()
+}
+
+function setMotion() {
+  motion = parentMotion && !reducedMotion.matches
+  body.dataset.motion = motion ? 'on' : 'off'
+  lanyard.setMotion(motion)
+  refresh = true
+}
+setMotion()
+reducedMotion.addEventListener('change', setMotion)
+
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== window.parent) return
+  if (event.data?.type === 'experience-request-exit') {
+    exitExperience()
+    return
+  }
+  if (event.data?.type !== 'experience-motion') return
+  parentMotion = Boolean(event.data.playing)
+  setMotion()
+})
+
+function finishExit() {
+  if (window.parent === window) {
+    window.location.href = new URL('../#thinking', location.href).href
+    return
+  }
+  window.parent.postMessage({ type: 'experience-exit' }, location.origin)
+}
+
+function exitExperience() {
+  if (exitStarted) return
+  exitStarted = true
+  lanyard.setVisible(false)
+  if (!motion) {
+    finishExit()
+    return
+  }
+  clearTimeout(entryLoaderTimer)
+  stopSnap()
+  lenis.stop()
+  setMenu(false)
+  document.querySelector('header').inert = true
+  document.querySelector('main').inert = true
+  scroller.inert = true
+  loader.querySelector('span').textContent = 'Returning'
+  loader.setAttribute('aria-label', 'Returning to the portfolio')
+  loader.hidden = false
+  body.setAttribute('data-exiting', '')
+
+  function complete(event) {
+    if (event && (event.target !== loader || event.animationName !== 'loader-return')) return
+    clearTimeout(watchdog)
+    loader.removeEventListener('animationend', complete)
+    finishExit()
+  }
+  const watchdog = setTimeout(complete, 640)
+  loader.addEventListener('animationend', complete)
+}
+function setMenu(open, restoreFocus = false) {
+  menuOpen = open
+  body.toggleAttribute('data-menu', open)
+  menu.inert = !open
+  menuButton.setAttribute('aria-expanded', String(open))
+  menuLabel.textContent = open ? 'Close - X' : 'Menu'
+  menuLabel.dataset.original = menuLabel.textContent
+  if (restoreFocus) menuButton.focus({ preventScroll: true })
+}
+setMenu(false)
+
+function setStage(next) {
+  if (body.dataset.stage === next && !refresh) return
+  stage = next
+  body.dataset.stage = next
+  const current = detail ? 'project' : next
+  lanyard.setVisible(current === 'intro' && !body.hasAttribute('data-loading') && !exitStarted)
+  for (const [key, element] of Object.entries(sections)) element.inert = key !== current
+  for (const link of menu.querySelectorAll('[data-go]')) {
+    if (link.dataset.go === next) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
+  updateThemeColor()
+}
+
+function stopSnap() {
+  clearTimeout(snapTimer)
+}
+
+function scrollPoints() {
+  const end = scroller.scrollHeight - scroller.clientHeight
+  return { intro: 0, work: Math.min(scroller.clientHeight, end), contact: end }
+}
+
+function go(next, immediate = false) {
+  stopSnap()
+  if (detail) changeDetail(false, false)
+  setMenu(false)
+  const target = scrollPoints()[next]
+  lenis.scrollTo(target, { duration: 0.9, easing: ease, force: true, lock: true, immediate: immediate || !motion })
+  scroller.focus({ preventScroll: true })
+  refresh = true
+}
+
+function chooseSlide(index) {
+  selected = (index + slideButtons.length) % slideButtons.length
+  byId('fallback-slide').src = assets.slides[selected]
+  const number = String(selected + 1).padStart(2, '0')
+  byId('slide-count').textContent = `${number} / 03`
+  byId('slide-announcement').textContent = `Screenshot ${selected + 1} of 3. ${slideButtons[selected].getAttribute('aria-label')}.`
+  slideButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)))
+  refresh = true
+}
+
+function changeDetail(open, focus = true) {
+  if (open === detail) return
+  stopSnap()
+  setMenu(false)
+  dragging = undefined
+  detail = open
+  body.dataset.detail = open ? 'open' : 'closed'
+  if (open) {
+    lenis.scrollTo(scrollPoints().work, { immediate: true, force: true })
+    chooseSlide(0)
+  }
+  refresh = true
+  setStage('work')
+  if (focus) (open ? closeButton : projectButton).focus({ preventScroll: true })
+}
+
+document.querySelectorAll('[data-go]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault()
+  go(link.dataset.go)
+}))
+menuButton.addEventListener('click', () => setMenu(!menuOpen))
+byId('menu-backdrop').addEventListener('click', () => setMenu(false, true))
+byId('exit-experience').addEventListener('click', exitExperience)
+projectButton.addEventListener('click', () => changeDetail(true))
+byId('open-cuenna-list').addEventListener('click', () => changeDetail(true))
+closeButton.addEventListener('click', () => changeDetail(false))
+slideButtons.forEach((button, i) => button.addEventListener('click', () => chooseSlide(i)))
+byId('slide-prev').addEventListener('click', () => chooseSlide(selected - 1))
+byId('slide-next').addEventListener('click', () => chooseSlide(selected + 1))
+
+slideZone.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return
+  dragging = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  slideZone.setPointerCapture(event.pointerId)
+})
+slideZone.addEventListener('pointercancel', () => { dragging = undefined })
+slideZone.addEventListener('pointerup', event => {
+  if (dragging?.id !== event.pointerId) return
+  const { x, y } = dragging
+  dragging = undefined
+  const dx = event.clientX - x
+  const dy = event.clientY - y
+  if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx)) {
+    changeDetail(false)
+    return
+  }
+  if (Math.abs(dx) > 22) chooseSlide(selected + (dx < 0 ? 1 : -1))
+  else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) chooseSlide(selected + (x < innerWidth / 2 ? -1 : 1))
+})
+
+window.addEventListener('keydown', event => {
+  if (exitStarted) return
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    if (menuOpen) setMenu(false, true)
+    else if (detail) changeDetail(false)
+    else exitExperience()
+    return
+  }
+  if (detail && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    event.preventDefault()
+    chooseSlide(selected + (event.key === 'ArrowLeft' ? -1 : 1))
+    return
+  }
+  if (detail || menuOpen || event.altKey || event.ctrlKey || event.metaKey) return
+  if (event.key === 'Home' || event.key === 'End') {
+    event.preventDefault()
+    go(event.key === 'Home' ? 'intro' : 'contact')
+    return
+  }
+  const steps = ['intro', 'work', 'contact']
+  const delta = ['ArrowDown', 'PageDown'].includes(event.key) ? 1 : ['ArrowUp', 'PageUp'].includes(event.key) ? -1 : 0
+  if (delta) {
+    event.preventDefault()
+    go(steps[clamp(steps.indexOf(stage) + delta, 0, steps.length - 1)])
+  }
+})
+
+window.addEventListener('wheel', event => {
+  if (exitStarted) { event.preventDefault(); return }
+  if (menuOpen) { event.preventDefault(); return }
+  if (detail) { event.preventDefault(); changeDetail(false); return }
+  if (event.target.closest?.('#intro-lanyard')) {
+    event.preventDefault()
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroller.clientHeight : 1
+    lenis.scrollTo(lenis.targetScroll + event.deltaY * scale, { immediate: !motion })
+  }
+  if (!finePointer.matches || !motion) return
+  stopSnap()
+  snapTimer = setTimeout(() => {
+    if (detail || menuOpen) return
+    const position = scroller.scrollTop
+    const nearest = Object.values(scrollPoints()).reduce((best, next) =>
+      Math.abs(next - position) < Math.abs(best - position) ? next : best
+    )
+    const distance = Math.abs(nearest - position)
+    if (distance >= 1 && distance <= scroller.clientHeight / 2) lenis.scrollTo(nearest)
+  }, 500)
+}, { passive: false, capture: true })
+
+function aim(event) {
+  pointer.x = event.clientX / innerWidth * 2 - 1
+  pointer.y = 1 - event.clientY / innerHeight * 2
+  pointer.active = event.pointerType !== 'touch' || event.buttons !== 0 || event.type === 'pointerdown'
+}
+window.addEventListener('pointermove', aim, { passive: true })
+window.addEventListener('pointerdown', aim, { passive: true })
+window.addEventListener('pointerup', event => { if (event.pointerType === 'touch') pointer.active = false })
+window.addEventListener('pointercancel', () => { pointer.active = false })
+document.documentElement.addEventListener('pointerleave', () => { pointer.active = false })
+
+const randomGlyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!%#_'
+const scrambles = new WeakMap()
+function scramble(element, intro = false) {
+  if (!motion) return
+  const text = element.dataset.original ?? element.textContent
+  element.dataset.original = text
+  if (scrambles.has(element)) cancelAnimationFrame(scrambles.get(element))
+  if (!element.parentElement.hasAttribute('aria-label') && element.parentElement.matches('a, button')) {
+    element.parentElement.setAttribute('aria-label', text)
+  }
+  const start = performance.now()
+  let last = 0
+  function tick(time) {
+    if (element.dataset.original !== text) { scrambles.delete(element); return }
+    const p = clamp((time - start) / 700, 0, 1)
+    if (p === 1 || !motion) {
+      element.textContent = text
+      scrambles.delete(element)
+      return
+    }
+    if (time - last > (intro ? 66 : 33)) {
+      last = time
+      element.textContent = [...text].map((char, i) => {
+        const startAt = i / text.length * .56
+        if (/\s/.test(char) || p >= startAt + .44) return char
+        if (p < startAt) return intro ? '\u00a0' : char
+        return randomGlyphs[(Math.random() * randomGlyphs.length) | 0]
+      }).join('')
+    }
+    scrambles.set(element, requestAnimationFrame(tick))
+  }
+  scrambles.set(element, requestAnimationFrame(tick))
+}
+document.addEventListener('pointerover', event => {
+  if (!finePointer.matches || !motion || !event.target.closest) return
+  const control = event.target.closest('a, button')
+  if (!control || control.contains(event.relatedTarget)) return
+  control.querySelectorAll('[data-scramble]').forEach(element => scramble(element))
+})
+
+function resize() {
+  lenis.resize()
+  world?.resize(innerWidth, innerHeight)
+  crt?.resize(innerWidth, innerHeight)
+  refresh = true
+}
+let resizeFrame
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizeFrame)
+  resizeFrame = requestAnimationFrame(resize)
+})
+
+canvas.addEventListener('webglcontextlost', event => {
+  event.preventDefault()
+  body.dataset.graphics = 'fallback'
+  crt = undefined
+})
+
+let openedAt = performance.now()
+let previous = openedAt
+let drewFrame = false
+let prevDraw = 0
+function frame(now) {
+  const dt = Math.min((now - previous) / 1000, .05)
+  previous = now
+  lenis.raf(now)
+  const points = scrollPoints()
+  const current = scroller.scrollTop
+  const goal = current <= points.work
+    ? current / Math.max(1, points.work)
+    : 1 + (current - points.work) / Math.max(1, points.contact - points.work)
+  const nextTravel = detail ? 1 : clamp(goal, 0, 2)
+  const oldTravel = travel
+  const oldDetail = detailAmount
+  const easeAmount = motion ? 1 - Math.exp(-16 * dt) : 1
+  travel += (nextTravel - travel) * easeAmount
+  const detailTarget = detail ? 1 : 0
+  detailAmount += (detailTarget - detailAmount) * (motion ? 1 - Math.exp(-5.66 * dt) : 1)
+  if (Math.abs(nextTravel - travel) < .002) travel = nextTravel
+  if (Math.abs(detailTarget - detailAmount) < .002) detailAmount = detailTarget
+  setStage(travel < .47 ? 'intro' : travel > 1.64 ? 'contact' : 'work')
+
+  if (crt && (refresh || (motion && now - prevDraw > 1000 / 45) || oldTravel !== travel || oldDetail !== detailAmount)) {
+    try {
+      canvas.dataset.crtOpen = String(Math.max(clamp(1 - travel / .4, 0, 1), clamp((travel - 1.58) / .42, 0, 1), detailAmount))
+      const time = (now - openedAt) / 1000
+      world.update({ progress: travel, detail: detailAmount, slide: selected, pointer, motion, time })
+      crt.draw(world.scene, world.camera, time, motion, detailAmount)
+      prevDraw = now
+      if (!drewFrame) {
+        drewFrame = true
+        body.dataset.graphics = 'webgl'
+      }
+    } catch (error) {
+      console.warn('Experience graphics fallback:', error)
+      body.dataset.graphics = 'fallback'
+      crt = undefined
+    }
+  }
+  refresh = false
+  requestAnimationFrame(frame)
+}
+
+lenis.stop()
+setStage('intro')
+requestAnimationFrame(frame)
+
+const visualsReady = import('./vendor/three.module.min.js').then(async THREE => {
+  const runtime = createCrtRenderer(THREE, canvas)
+  const sceneWorld = createExperienceScene(THREE, assets)
+  await sceneWorld.ready
+  if (!runtime) return
+  world = sceneWorld
+  crt = runtime
+  resize()
+}).catch(error => { console.warn('Experience graphics fallback:', error) })
+
+const fontsReady = document.fonts.load('900 1rem Doto').then(() => document.fonts.ready).catch(() => {})
+const timeout = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds))
+await Promise.race([Promise.all([fontsReady, visualsReady]), timeout(2800)])
+openedAt = performance.now()
+body.removeAttribute('data-loading')
+refresh = true
+setStage(stage)
+entryLoaderTimer = setTimeout(() => { loader.hidden = true }, 450)
+lenis.start()
+sections.intro.querySelectorAll('[data-scramble]').forEach(element => scramble(element, true))
+if (['#work', '#contact'].includes(location.hash)) go(location.hash.slice(1), true)
+else scroller.focus({ preventScroll: true })
+if (window.parent !== window) window.parent.postMessage({ type: 'experience-ready' }, location.origin)
+window.addEventListener('pagehide', event => { if (!event.persisted) lanyard.destroy() })
+  </script>
+</body>
+</html>

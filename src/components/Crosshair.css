@@ -1,0 +1,67 @@
+.section-crosshair {
+  --hair-ink: rgb(255 255 255 / 85%);
+  position: absolute;
+  z-index: 15;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.section-crosshair[data-active] { visibility: visible; }
+.crosshair-line, .crosshair-point { position: absolute; background: var(--hair-ink); }
+.crosshair-line { transition: opacity .14s ease; }
+.crosshair-line--horizontal { left: 0; top: var(--hair-y); width: 100%; height: 1px; }
+.crosshair-line--vertical { left: var(--hair-x); top: 0; width: 1px; height: 100%; }
+.crosshair-point { left: var(--hair-x); top: var(--hair-y); width: 3px; height: 3px; border-radius: 50%; transform: translate(-50%, -50%); }
+
+.crosshair-label {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 16px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: #15111a;
+  background: var(--hair-ink);
+  font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+
+.crosshair-x { top: 8px; left: clamp(22px, var(--hair-x), calc(100% - 22px)); transform: translateX(-50%); }
+.crosshair-y { left: 8px; top: clamp(12px, var(--hair-y), calc(100% - 12px)); transform: translateY(-50%); }
+.crosshair-lock {
+  position: absolute;
+  left: var(--hair-lock-x);
+  top: var(--hair-lock-y);
+  width: var(--hair-lock-width);
+  height: var(--hair-lock-height);
+  --corner-h: linear-gradient(var(--hair-ink), var(--hair-ink)) no-repeat;
+  --corner-v: linear-gradient(var(--hair-ink), var(--hair-ink)) no-repeat;
+  background:
+    var(--corner-h) 0 0 / 12px 1px, var(--corner-v) 0 0 / 1px 12px,
+    var(--corner-h) 100% 0 / 12px 1px, var(--corner-v) 100% 0 / 1px 12px,
+    var(--corner-h) 0 100% / 12px 1px, var(--corner-v) 0 100% / 1px 12px,
+    var(--corner-h) 100% 100% / 12px 1px, var(--corner-v) 100% 100% / 1px 12px;
+  transition: opacity .14s ease, left .14s ease, top .14s ease, width .14s ease, height .14s ease;
+}
+
+.crosshair-size {
+  left: clamp(36px, calc(var(--hair-lock-x) + var(--hair-lock-width) / 2), calc(100% - 36px));
+  top: clamp(4px, calc(var(--hair-lock-y) + var(--hair-lock-height) + 7px), calc(100% - 20px));
+  transform: translateX(-50%);
+}
+
+.crosshair-lock, .crosshair-size { opacity: 0; }
+.section-crosshair[data-locked] :is(.crosshair-lock, .crosshair-size) { opacity: 1; }
+.section-crosshair[data-locked] .crosshair-line { opacity: .4; }
+.section-crosshair[data-locked] :is(.crosshair-x, .crosshair-y) { opacity: 0; }
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-crosshair-active], [data-crosshair-active] * { cursor: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-crosshair { display: none; }
+}

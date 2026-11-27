@@ -1,0 +1,7 @@
+.benefits-section {
+  font-family: var(--font-body);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.benefits-section h2, .benefits-section h3, .benefits-section h4 { font-family: var(--font-heading); }
