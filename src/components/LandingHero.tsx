@@ -20,7 +20,7 @@ export default function LandingHero() {
         <p className="hero-role">{portfolio.roleEn}</p>
       </motion.div>
       <motion.div className="hero-ctas" initial={playing ? { opacity: 0, y: 18 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55 }}>
-        <a href="#work" className="primary-button">Explore my work<ArrowUpRight size={18} strokeWidth={1.6} /></a>
+        <a href="#work" className="primary-button" data-analytics-event="portfolio-navigation" data-analytics-value="work">Explore my work<ArrowUpRight size={18} strokeWidth={1.6} /></a>
       </motion.div>
     </div>
     <a href="#thinking" className="hero-next" aria-label="查看 Human Agency 与 AI Native 核心思考"><ArrowDownRight size={25} strokeWidth={1.3} /></a>

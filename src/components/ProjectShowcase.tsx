@@ -138,6 +138,7 @@ export default function ProjectShowcase() {
         dialog.showModal()
         setOpen(true)
       } else if (dialog.open) {
+        document.dispatchEvent(new Event('portfolio:project-exit'))
         dialog.close()
         setOpen(false)
         returnFocus()

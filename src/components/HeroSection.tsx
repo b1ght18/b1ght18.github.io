@@ -72,7 +72,7 @@ export default function HeroSection() {
 
       <p className="core-quote">{portfolio.coreDescription}</p>
 
-      <a id="open-project-showcase" href="#projects" data-project-launcher="thinking" aria-haspopup="dialog" aria-controls="projects" className="experience-entry">
+      <a id="open-project-showcase" href="#projects" data-project-launcher="thinking" aria-haspopup="dialog" aria-controls="projects" className="experience-entry" data-analytics-event="project-entry" data-analytics-value="thinking">
         <span>See My Project</span><ScanLine aria-hidden="true" size={17} strokeWidth={1.5} />
       </a>
     </div>

@@ -12,6 +12,8 @@ const navigation = [
 
 const projectLinkProps = {
   'data-project-launcher': 'nav',
+  'data-analytics-event': 'project-entry',
+  'data-analytics-value': 'nav',
   'aria-haspopup': 'dialog',
   'aria-controls': 'projects',
 } as const
@@ -42,8 +44,8 @@ export default function SiteHeader() {
   return <header id="page-top" className="site-header" data-motion={playing ? 'on' : 'off'}>
     <a href="#home" className="wordmark" aria-label="Junior 首页">junior<span>.</span></a>
     <nav className="desktop-nav" aria-label="主导航">
-      {navigation.map(item => <a key={item.target} className="section-jump" href={href(item.target)} aria-current={current(item.target)} {...(item.target === 'projects' ? projectLinkProps : {})}><JumpContent label={item.label} /></a>)}
-      <a className="section-jump section-jump--primary" href={href('contact')} aria-current={current('contact')}><JumpContent label="Contact" arrow="diagonal" /></a>
+      {navigation.map(item => <a key={item.target} className="section-jump" href={href(item.target)} aria-current={current(item.target)} {...(item.target === 'projects' ? projectLinkProps : { 'data-analytics-event': 'portfolio-navigation', 'data-analytics-value': item.target })}><JumpContent label={item.label} /></a>)}
+      <a className="section-jump section-jump--primary" href={href('contact')} aria-current={current('contact')} data-analytics-event="portfolio-navigation" data-analytics-value="contact"><JumpContent label="Contact" arrow="diagonal" /></a>
     </nav>
     <div className="header-actions">
       <button className="motion-toggle" onClick={toggle} aria-label={playing ? '暂停视觉动效' : '播放视觉动效'} title={playing ? '暂停动效' : '播放动效'}>
@@ -54,8 +56,8 @@ export default function SiteHeader() {
       </button>
     </div>
     {open && <nav id="mobile-navigation" className="mobile-navigation" aria-label="手机导航">
-      {navigation.map(item => <a key={item.target} className="section-jump" href={href(item.target)} aria-current={current(item.target)} onClick={() => setOpen(false)} {...(item.target === 'projects' ? projectLinkProps : {})}><JumpContent label={item.label} arrow="diagonal" /></a>)}
-      <a className="section-jump section-jump--primary" href={href('contact')} aria-current={current('contact')} onClick={() => setOpen(false)}><JumpContent label="Contact" arrow="diagonal" /></a>
+      {navigation.map(item => <a key={item.target} className="section-jump" href={href(item.target)} aria-current={current(item.target)} onClick={() => setOpen(false)} {...(item.target === 'projects' ? projectLinkProps : { 'data-analytics-event': 'portfolio-navigation', 'data-analytics-value': item.target })}><JumpContent label={item.label} arrow="diagonal" /></a>)}
+      <a className="section-jump section-jump--primary" href={href('contact')} aria-current={current('contact')} data-analytics-event="portfolio-navigation" data-analytics-value="contact" onClick={() => setOpen(false)}><JumpContent label="Contact" arrow="diagonal" /></a>
     </nav>}
   </header>
 }

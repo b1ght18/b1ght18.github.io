@@ -87,6 +87,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #6fb5ff; outline-offs
 .social-links a:hover { color: #6bb0ff; }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-top: 1px solid #a9c4e226; padding: 28px 0; margin-top: 85px; }
 .footer-bottom .wordmark { font-size: 32px; }
+.analytics-notice { display: none; color: #a6b5c6; font-size: 12px; padding-bottom: 24px; }
+html[data-analytics="on"] .analytics-notice { display: block; }
 .back-top { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; }
 
 @media (min-width: 1600px) {

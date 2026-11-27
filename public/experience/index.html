@@ -306,6 +306,7 @@ body[data-graphics="webgl"] #open-cuenna { left: 62%; width: min(66vw, 155dvh); 
 .tl { top: -11px; left: -11px; } .tr { top: -11px; right: -11px; }
 .bl { bottom: -11px; left: -11px; } .br { bottom: -11px; right: -11px; }
 .contact-links { position: absolute; inset: calc(100% + clamp(1.5rem, 7dvh, 5.625rem)) 0 auto; display: flex; justify-content: center; flex-wrap: wrap; gap: .5625rem 1.4375rem; font-size: .875rem; font-weight: 900; }
+.contact-links small { flex-basis: 100%; color: color-mix(in srgb, var(--text) 78%, transparent); font-weight: 400; }
 .contact-links a:hover, .contact-foot a:hover { color: var(--accent); }
 .contact-foot { position: absolute; inset: auto 0 max(1.25rem, env(safe-area-inset-bottom)); font-size: .6875rem; display: flex; justify-content: space-between; gap: 1rem; font-weight: 800; color: color-mix(in srgb, var(--text) 78%, transparent); }
 
@@ -389,6 +390,7 @@ body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="
   animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important;
 }
   </style>
+  <script type="module" src="../site-analytics.mjs"></script>
 </head>
 <body data-stage="intro" data-detail="closed" data-graphics="fallback" data-motion="on" data-loading>
   <div class="loader" role="status" aria-label="Loading">
@@ -415,9 +417,9 @@ body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="
         <a href="#work" data-go="work"><span data-scramble>Work</span><span>02</span></a>
         <a href="#contact" data-go="contact"><span data-scramble>Contact</span><span>03</span></a>
         <div class="menu-links">
-          <a href="mailto:b1ght18@163.com"><span data-scramble>Email</span></a>
-          <a href="https://linkedin.com/in/bohanhu118" target="_blank" rel="noopener noreferrer"><span data-scramble>LinkedIn</span></a>
-          <a href="https://github.com/b1ght18" target="_blank" rel="noopener noreferrer"><span data-scramble>GitHub</span></a>
+          <a href="mailto:b1ght18@163.com" data-analytics-event="experience-contact-link" data-analytics-value="email"><span data-scramble>Email</span></a>
+          <a href="https://linkedin.com/in/bohanhu118" target="_blank" rel="noopener noreferrer" data-analytics-event="experience-contact-link" data-analytics-value="linkedin"><span data-scramble>LinkedIn</span></a>
+          <a href="https://github.com/b1ght18" target="_blank" rel="noopener noreferrer" data-analytics-event="experience-contact-link" data-analytics-value="github"><span data-scramble>GitHub</span></a>
         </div>
       </nav>
     </div>
@@ -489,7 +491,7 @@ body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="
 
     <section id="contact" aria-labelledby="contact-title">
       <div class="contact-center">
-        <a class="contact-card" href="mailto:b1ght18@163.com">
+        <a class="contact-card" href="mailto:b1ght18@163.com" data-analytics-event="experience-contact-link" data-analytics-value="email">
           <i class="contact-mark" aria-hidden="true">☺</i>
           <span class="crosshair tl" aria-hidden="true"></span><span class="crosshair tr" aria-hidden="true"></span>
           <span class="crosshair bl" aria-hidden="true"></span><span class="crosshair br" aria-hidden="true"></span>
@@ -497,9 +499,10 @@ body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="
           <p>Research, engineering and product ideas</p>
         </a>
         <div class="contact-links">
-          <a href="https://linkedin.com/in/bohanhu118" target="_blank" rel="noopener noreferrer"><span data-scramble>LinkedIn</span></a>
-          <a href="https://github.com/b1ght18" target="_blank" rel="noopener noreferrer"><span data-scramble>GitHub</span></a>
-          <a href="mailto:b1ght18@163.com"><span data-scramble>Mail</span></a>
+          <a href="https://linkedin.com/in/bohanhu118" target="_blank" rel="noopener noreferrer" data-analytics-event="experience-contact-link" data-analytics-value="linkedin"><span data-scramble>LinkedIn</span></a>
+          <a href="https://github.com/b1ght18" target="_blank" rel="noopener noreferrer" data-analytics-event="experience-contact-link" data-analytics-value="github"><span data-scramble>GitHub</span></a>
+          <a href="mailto:b1ght18@163.com" data-analytics-event="experience-contact-link" data-analytics-value="email"><span data-scramble>Mail</span></a>
+          <small data-analytics-notice hidden>This site uses Umami to count visits and selected actions.</small>
         </div>
       </div>
       <footer class="container contact-foot">
@@ -1293,6 +1296,7 @@ import { mountLanyard } from './lanyard.mjs'
 
 const body = document.body
 const byId = id => document.getElementById(id)
+const trackAnalytics = (name, value) => document.dispatchEvent(new CustomEvent('portfolio:analytics', { detail: { name, value } }))
 const scroller = byId('scroller')
 const canvas = byId('gl')
 const loader = document.querySelector('.loader')
@@ -1307,8 +1311,9 @@ const theme = document.querySelector('meta[name="theme-color"]')
 const sections = Object.fromEntries(['intro', 'work', 'contact', 'project'].map(key => [key, byId(key)]))
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
+const slideKeys = ['home', 'scene', 'scenarios']
 const assets = {
-  slides: ['home', 'scene', 'scenarios'].map(key => new URL(`../assets/cuenna/${key}.webp`, import.meta.url).href),
+  slides: slideKeys.map(key => new URL(`../assets/cuenna/${key}.webp`, import.meta.url).href),
 }
 const lenis = new Lenis({
   wrapper: scroller, content: byId('spacer'), autoRaf: false, touchMultiplier: 1.5, lerp: 0.08,
@@ -1369,6 +1374,7 @@ function finishExit() {
 function exitExperience() {
   if (exitStarted) return
   exitStarted = true
+  if (window.parent === window) trackAnalytics('project-exit')
   lanyard.setVisible(false)
   if (!motion) {
     finishExit()
@@ -1439,8 +1445,10 @@ function go(next, immediate = false) {
   refresh = true
 }
 
-function chooseSlide(index) {
-  selected = (index + slideButtons.length) % slideButtons.length
+function chooseSlide(index, track = true) {
+  const next = (index + slideButtons.length) % slideButtons.length
+  if (track && next !== selected) trackAnalytics('cuenna-screenshot', slideKeys[next])
+  selected = next
   byId('fallback-slide').src = assets.slides[selected]
   const number = String(selected + 1).padStart(2, '0')
   byId('slide-count').textContent = `${number} / 03`
@@ -1458,8 +1466,9 @@ function changeDetail(open, focus = true) {
   body.dataset.detail = open ? 'open' : 'closed'
   if (open) {
     lenis.scrollTo(scrollPoints().work, { immediate: true, force: true })
-    chooseSlide(0)
+    chooseSlide(0, false)
   }
+  trackAnalytics(open ? 'cuenna-open' : 'cuenna-close')
   refresh = true
   setStage('work')
   if (focus) (open ? closeButton : projectButton).focus({ preventScroll: true })
@@ -1467,6 +1476,7 @@ function changeDetail(open, focus = true) {
 
 document.querySelectorAll('[data-go]').forEach(link => link.addEventListener('click', event => {
   event.preventDefault()
+  if (link.dataset.go !== 'intro') trackAnalytics('experience-navigation', link.dataset.go)
   go(link.dataset.go)
 }))
 menuButton.addEventListener('click', () => setMenu(!menuOpen))
