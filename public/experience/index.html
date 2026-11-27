@@ -1365,7 +1365,9 @@ window.addEventListener('message', event => {
 
 function finishExit() {
   if (window.parent === window) {
-    window.location.href = new URL('../#thinking', location.href).href
+    const returnToPortfolio = () => { window.location.href = new URL('../#thinking', location.href).href }
+    const beforeLeave = new CustomEvent('portfolio:before-leave', { cancelable: true, detail: returnToPortfolio })
+    if (document.dispatchEvent(beforeLeave)) returnToPortfolio()
     return
   }
   window.parent.postMessage({ type: 'experience-exit' }, location.origin)

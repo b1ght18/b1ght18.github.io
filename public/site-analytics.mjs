@@ -97,6 +97,19 @@ if (enabled && !privacy) {
     document.addEventListener('portfolio:analytics', event => {
       if (typeof event.detail?.name === 'string') trackAnalytics(event.detail.name, event.detail.value)
     })
+    if (!embedded) {
+      document.addEventListener('portfolio:before-leave', event => {
+        if (typeof event.detail !== 'function') return
+        event.preventDefault()
+        // A direct exit unloads this tracker. Give queued events a short chance to send.
+        let timeout
+        const deadline = new Promise(resolve => { timeout = window.setTimeout(resolve, 300) })
+        Promise.race([queue, deadline]).then(() => {
+          window.clearTimeout(timeout)
+          event.detail()
+        })
+      })
+    }
   }
 
   document.addEventListener('click', event => {
